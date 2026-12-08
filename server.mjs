@@ -1,4 +1,5 @@
-// The exam server for a lab: run `npm start` (after `npm run setup`) on the teacher's computer.
+// The exam server for a lab: run `npm start` on the teacher's computer.
+// First-time password + class list happen in the browser at /admin.
 // Students on the same network open the address printed below.
 import http from "node:http";
 import os from "node:os";
@@ -58,6 +59,7 @@ server.listen(port, "0.0.0.0", () => {
     console.log(`  No network connection found: only this computer can open it.`);
     console.log(`  Admin: http://localhost:${port}/admin`);
   }
+  console.log(`\n  First time? Open the admin address above — set the password (and class list) in the browser.`);
   if (process.env.ALLOW_TEST_HOOKS === "1") console.log(`\n  !! Test hooks are ON (ALLOW_TEST_HOOKS=1). Never use this during a real exam.`);
   console.log(`\n  Keep this window open during the exam. Press Ctrl+C to stop.\n${line}\n`);
 });

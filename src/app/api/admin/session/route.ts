@@ -1,5 +1,6 @@
 import { cookies, headers } from "next/headers";
 import { ADMIN_COOKIE, isAdmin, passwordMatches, sign } from "@/lib/auth";
+import { needsSetup } from "@/lib/config";
 import { fail, json } from "@/lib/http";
 import { clientIp } from "@/lib/ip";
 import { serverNetworks } from "@/lib/lan";
@@ -7,9 +8,10 @@ import { getSettings } from "@/lib/settings";
 import { route } from "@/lib/retry";
 
 async function handleGET() {
-  const admin = await isAdmin();
+  const setup = needsSetup();
+  const admin = setup ? false : await isAdmin();
   const ip = clientIp(await headers());
-  if (!admin) return json({ admin, ip });
+  if (!admin) return json({ admin, ip, needsSetup: setup });
   const port = Number(process.env.PORT) || 3000;
   const networks = serverNetworks();
   const settings = await getSettings();
@@ -19,6 +21,7 @@ async function handleGET() {
   return json({
     admin,
     ip,
+    needsSetup: false,
     port,
     networks,
     studentUrl,
@@ -29,6 +32,7 @@ async function handleGET() {
 }
 
 async function handlePOST(req: Request) {
+  if (needsSetup()) return fail("Finish first-time setup first.", 409);
   const { password } = (await req.json().catch(() => ({}))) as { password?: string };
   if (!passwordMatches(String(password ?? ""))) {
     await new Promise((r) => setTimeout(r, 800));

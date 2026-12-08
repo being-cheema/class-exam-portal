@@ -3,8 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "setup": "node scripts/setup.mjs",
-    "start": "node server.mjs",
+    "setup": "node scripts/start.mjs",
+    "start": "node scripts/start.mjs",
+    "start:raw": "node server.mjs",
     "build": "next build",
     "dev": "next dev -p 3000",
     "postinstall": "node -e \"const f=require('fs');f.mkdirSync('public',{recursive:true});f.copyFileSync('node_modules/pdfjs-dist/build/pdf.worker.min.mjs','public/pdf.worker.min.mjs')\"",

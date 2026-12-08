@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { api, type Notify } from "./common";
 
 type Backup = { file: string; bytes: number; at: string };
+type Roster = { id: string; file: string };
 type Info = {
   studentUrl: string;
   adminUrl: string;
@@ -25,18 +26,24 @@ function size(n: number) {
 export default function LabStatus({ notify }: { notify: Notify }) {
   const [info, setInfo] = useState<Info | null>(null);
   const [backups, setBackups] = useState<Backup[]>([]);
+  const [rosters, setRosters] = useState<Roster[]>([]);
+  const [rosterId, setRosterId] = useState("");
+  const [pass, setPass] = useState("");
   const [busy, setBusy] = useState("");
   const [err, setErr] = useState("");
   const file = useRef<HTMLInputElement>(null);
 
   const load = useCallback(async () => {
     try {
-      const [s, b] = await Promise.all([
+      const [s, b, setup] = await Promise.all([
         api<Info & { admin: boolean }>("/api/admin/session"),
         api<{ backups: Backup[] }>("/api/admin/backup"),
+        api<{ rosters: Roster[] }>("/api/admin/setup"),
       ]);
       setInfo(s);
       setBackups(b.backups);
+      setRosters(setup.rosters);
+      setRosterId((id) => id || setup.rosters[0]?.id || "");
     } catch (e) {
       setErr((e as Error).message);
     }
@@ -166,6 +173,44 @@ export default function LabStatus({ notify }: { notify: Notify }) {
           ))}
         </ul>
       </section>
+
+      {rosters.length > 0 && (
+        <section className="card pad stack gap-16">
+          <div className="stack gap-8">
+            <h3>Load sealed class list</h3>
+            <p className="muted">If you have a passphrase for a roster in this copy, unlock it here any time. Safe to run again — existing courses are kept and students are merged.</p>
+          </div>
+          <div className="row gap-12 wrap">
+            <select className="select" style={{ width: 200 }} value={rosterId} onChange={(e) => setRosterId(e.target.value)}>
+              {rosters.map((r) => <option key={r.id} value={r.id}>{r.id}</option>)}
+            </select>
+            <input className="input grow" type="password" placeholder="Passphrase" value={pass} onChange={(e) => setPass(e.target.value)} />
+            <button
+              className="btn"
+              disabled={!!busy || !pass || !rosterId}
+              onClick={async () => {
+                setBusy("roster");
+                setErr("");
+                try {
+                  const r = await api<{ teacher: string; courses: { name: string; students: number }[] }>("/api/admin/setup", {
+                    method: "POST",
+                    body: JSON.stringify({ rosterId, passphrase: pass }),
+                  });
+                  notify(`Loaded ${r.teacher}`);
+                  setPass("");
+                  window.location.reload();
+                } catch (e) {
+                  setErr((e as Error).message);
+                } finally {
+                  setBusy("");
+                }
+              }}
+            >
+              {busy === "roster" ? "Opening…" : "Load"}
+            </button>
+          </div>
+        </section>
+      )}
 
       <section className="card pad stack gap-16">
         <div className="stack gap-8">

@@ -58,47 +58,29 @@ pass. The robots were very disappointed.
 
 ---
 
-## Setup (once per computer, about 5 minutes)
-
-Open a terminal (Windows: **Command Prompt** or **PowerShell**; Linux/Mac: **Terminal**) and run:
+## Setup (once per computer)
 
 ```bash
 git clone https://github.com/being-cheema/class-exam-portal.git
-```
-
-```bash
 cd class-exam-portal
+npm start
 ```
 
-```bash
-npm run setup
-```
+Or unzip the repo and double-click **`start-windows.bat`** / **`start-linux.sh`** / **`start-mac.command`**.
 
-Setup walks you through four steps, and it's chattier than I am, which is saying something:
+`npm start` installs packages and builds the app the first time (tea time ☕), then runs the server.
+**Everything else is in the browser** — open the admin address it prints:
 
-1. **Installs packages.** Go make tea. ☕
-2. **Asks for an admin password.** This guards the teacher pages. Pick a good one. "password123" is not a good
-   one. I've seen your Wi-Fi password. I know your tendencies.
-3. **Builds the app.** More tea.
-4. **Loads your class list.** Pick your name from the list and type the **passphrase** you were sent
-   privately. Your courses and students appear by themselves. Don't have a passphrase? Choose `0`, and add
-   students later on the admin page by pasting a list.
+1. **Create an admin password** (first visit only).
+2. **Optionally load your sealed class list** with the passphrase you were sent. Skip and paste students later if you prefer.
 
-> **Rather double-click than type?** Open the folder and double-click **`start-windows.bat`** (Windows),
-> **`start-linux.sh`** (Linux) or **`start-mac.command`** (Mac). The first time, it runs setup for you.
-> (You still need the `git clone` above, or the ZIP.)
+No more typing secrets into the terminal. You're welcome.
 
 ---
 
 ## Exam day (the main event 🍿)
 
-**1. Start the server** on the lab computer:
-
-```bash
-npm start
-```
-
-or double-click the start file. You'll see something like this:
+**1. Start the server** on the lab computer: `npm start` (or double-click the start file). You'll see:
 
 ```
 ────────────────────────────────────────────────────────────────
@@ -111,24 +93,20 @@ or double-click the start file. You'll see something like this:
 ────────────────────────────────────────────────────────────────
 ```
 
-**2. Write the "Students open" address on the board.** Students type it into Chrome. Yes, the whole thing,
-`http://` and the `:3000` included. Somebody will forget the `:3000`. It's always somebody.
+**2. Write the "Students open" address on the board.** Whole thing, `http://` and `:3000` included.
 
-**3. Open the admin page** (`http://localhost:3000/admin`) and sign in with your admin password.
+**3. Open the admin page** and sign in (first time: create the password there).
 
-**4. Lock it to the lab** (first time only): on the **Courses** page, in **Lab network**, click
-**Allow only this lab network**. Now only computers on this network can open the student page.
+**4. Lock it to the lab** (first time): **Courses → Lab network → Allow only this lab network**.
 
-**5. Open the test** when everyone is seated: go to the test and flip **Test is open**. Students press
-**Start**, go full screen, and suffer. I mean *learn*.
+**5. How a test starts**
+   - Teacher: open the course → open the test → add questions (and **Materials** packs if you use them) → flip **Test is open**.
+   - Students: open the board URL in Chrome → enter roll number → pick the test → **Start in full screen**.
+   - Until you flip **Test is open**, students can see the test but cannot begin.
 
-**6. Watch the Results tab.** Live status, scores, and a list of who got flagged and why ("left full screen,"
-"switched window"). If a student's test was submitted by accident (a power cut, a crashed computer, a cat),
-press **Allow re-entry** and they continue with the same paper, same answers, same deadline.
+**6. Watch Results** live. **Allow re-entry** / **Reset** as needed. **Export CSV** when done.
 
-**7. When it's over,** close the test and press **Export CSV** for the spreadsheet.
-
-**8. Stop the server** with **Ctrl+C** in its window, or just close the window. Everything is already saved.
+**7. Stop** with **Ctrl+C** (or close the window). Data is already saved.
 
 > ⚠️ **Don't let the lab computer sleep during an exam.** Turn sleep off, plug it in. A server that naps is
 > called "a laptop."
@@ -194,8 +172,7 @@ Send it to the teacher privately. Not on the class WhatsApp group. I can't belie
 - **Back up (old-school):** stop the server and copy the `data/` folder somewhere. Done. You're a sysadmin now. 🎉
 - **Start completely fresh:** stop the server and delete `data/`. (Export your results first. I'm serious.
   I've died less painfully than losing a semester of marks.)
-- **Change the admin password:** run `npm run setup` again and say yes when it asks. Or read the hint on the
-  admin sign-in page. Your courses stay.
+- **Change the admin password:** on the sign-in page, click **Forgot or change password**. Your courses stay.
 - **Get updates:** `git pull`, then `npm run setup` again. Your data stays where it is.
 - **Student address without squinting at the terminal:** it's also on the admin Courses page under **Exam day**.
 

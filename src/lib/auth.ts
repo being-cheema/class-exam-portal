@@ -1,10 +1,9 @@
 import crypto from "node:crypto";
 import { cookies } from "next/headers";
+import { getAdminPassword, getSessionSecret } from "./config";
 
 function secret(): string {
-  const s = process.env.SESSION_SECRET;
-  if (!s || s.length < 16) throw new Error("SESSION_SECRET is not set");
-  return s;
+  return getSessionSecret();
 }
 
 export function sign(payload: Record<string, unknown>, ttlSec: number): string {
@@ -17,10 +16,10 @@ export function verify<T>(token: string | undefined): T | null {
   if (!token) return null;
   const [body, mac] = token.split(".");
   if (!body || !mac) return null;
-  const want = crypto.createHmac("sha256", secret()).update(body).digest();
-  const got = Buffer.from(mac, "base64url");
-  if (got.length !== want.length || !crypto.timingSafeEqual(got, want)) return null;
   try {
+    const want = crypto.createHmac("sha256", secret()).update(body).digest();
+    const got = Buffer.from(mac, "base64url");
+    if (got.length !== want.length || !crypto.timingSafeEqual(got, want)) return null;
     const data = JSON.parse(Buffer.from(body, "base64url").toString()) as T & { exp: number };
     return data.exp > Date.now() ? data : null;
   } catch {
@@ -29,7 +28,7 @@ export function verify<T>(token: string | undefined): T | null {
 }
 
 export function passwordMatches(input: string): boolean {
-  const real = process.env.ADMIN_PASSWORD ?? "";
+  const real = getAdminPassword();
   if (!real) return false;
   const a = crypto.createHash("sha256").update(input).digest();
   const b = crypto.createHash("sha256").update(real).digest();
