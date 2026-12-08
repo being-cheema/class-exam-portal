@@ -145,8 +145,8 @@ This repository is **public**, but the student lists in it are **encrypted**. Th
 locked with AES-256-GCM, and the key comes from a passphrase via scrypt, which makes each password guess
 slow and memory-hungry. Without the passphrase they are noise. Expensive noise.
 
-- Each teacher has **her own file** and **her own passphrase**. Avisha's passphrase opens Avisha's list
-  only. Srijanee's opens Srijanee's only.
+- Each teacher has **her own file** and **her own passphrase**. Avisha opens `avisha`; Srijanee opens
+  `srijanee-cyber-packs` for this exam (students + cases + MCQs).
 - Only **roll numbers and names** are stored. Nothing else from the original spreadsheets ever made it in.
 - Passphrases are **never** in this repository. They're sent to each teacher privately.
 - Setup decrypts the list **in memory** and loads it into the local database. No plain-text copy is written.
