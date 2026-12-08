@@ -173,6 +173,7 @@ export async function savePack(
   roll: string,
   zipName: string,
   files: ExtractedFile[],
+  closureToken = "",
 ): Promise<{ fileCount: number; totalBytes: number }> {
   const dir = packDir(testId, roll);
   fs.rmSync(dir, { recursive: true, force: true });
@@ -180,8 +181,8 @@ export async function savePack(
 
   await sql`delete from student_packs where test_id = ${testId} and roll = ${roll}`;
   const totalBytes = files.reduce((s, f) => s + f.size, 0);
-  await sql`insert into student_packs (test_id, roll, zip_name, file_count, total_bytes)
-            values (${testId}, ${roll}, ${zipName.slice(0, 200)}, ${files.length}, ${totalBytes})`;
+  await sql`insert into student_packs (test_id, roll, zip_name, file_count, total_bytes, closure_token)
+            values (${testId}, ${roll}, ${zipName.slice(0, 200)}, ${files.length}, ${totalBytes}, ${String(closureToken || "").trim()})`;
 
   for (const f of files) {
     const key = crypto.randomBytes(18).toString("base64url");

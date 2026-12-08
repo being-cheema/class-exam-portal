@@ -152,6 +152,7 @@ const SCHEMA = [
      reason text,
      score int,
      total int,
+     closure_answer text not null default '',
      violations jsonb not null default '[]'::jsonb,
      ip text,
      resume_allowed boolean not null default false,
@@ -170,6 +171,7 @@ const SCHEMA = [
      zip_name text not null,
      file_count int not null default 0,
      total_bytes int not null default 0,
+     closure_token text not null default '',
      uploaded_at timestamptz not null default now(),
      primary key (test_id, roll))`,
   `create table if not exists student_pack_files (
@@ -203,6 +205,8 @@ export function db(): Promise<Sql> {
       // Older installs created questions without per-student `roll` (shared pool only).
       await pg.exec(`alter table questions add column if not exists roll text references students(roll) on delete cascade on update cascade`);
       await pg.exec(`create index if not exists questions_test_roll on questions(test_id, roll)`);
+      await pg.exec(`alter table student_packs add column if not exists closure_token text not null default ''`);
+      await pg.exec(`alter table attempts add column if not exists closure_answer text not null default ''`);
       g.__pg = pg;
       // server.mjs calls this on Ctrl+C so the database closes cleanly.
       (globalThis as { __examShutdown?: () => Promise<void> }).__examShutdown = closeDb;

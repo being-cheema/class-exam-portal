@@ -34,7 +34,16 @@ export type AttemptRow = {
   status: string;
   deadline: Date;
   violations: unknown[];
+  closure_answer?: string;
 };
+
+/** Normalize closure tokens for compare (trim; case-insensitive). */
+export function tokensMatch(expected: string, given: string): boolean {
+  const a = String(expected || "").trim();
+  const b = String(given || "").trim();
+  if (!a) return false;
+  return a.toLowerCase() === b.toLowerCase();
+}
 
 /** Grades and closes an in-progress attempt. Returns false when it was already closed. */
 export async function finalize(
@@ -44,8 +53,10 @@ export async function finalize(
   answers: Answers,
   reason: string,
   extraViolation?: unknown,
+  closureAnswer?: string,
 ): Promise<boolean> {
-  const rows = await sql<{ items: Item[] }[]>`select items from attempts where test_id = ${testId} and roll = ${roll} and status = 'in_progress'`;
+  const rows = await sql<{ items: Item[]; closure_answer: string }[]>`
+    select items, closure_answer from attempts where test_id = ${testId} and roll = ${roll} and status = 'in_progress'`;
   if (!rows[0]) return false;
   const items = rows[0].items;
   const ids = items.map((i) => i.q);
@@ -56,9 +67,17 @@ export async function finalize(
     const shown = answers[String(it.q)];
     if (shown !== undefined && it.o[shown] === correct.get(it.q)) score++;
   }
+  const [pack] = await sql<{ closure_token: string }[]>`
+    select closure_token from student_packs where test_id = ${testId} and roll = ${roll}`;
+  const expected = pack?.closure_token || "";
+  const typed = closureAnswer !== undefined ? String(closureAnswer) : rows[0].closure_answer || "";
+  const tokenOk = !!expected && tokensMatch(expected, typed);
+  if (tokenOk) score++;
+  const total = items.length + (expected ? 1 : 0);
   const viol = sql.json((extraViolation ? [extraViolation] : []));
   const res = await sql`
-    update attempts set status = 'submitted', answers = ${sql.json(answers)}, score = ${score}, total = ${items.length},
+    update attempts set status = 'submitted', answers = ${sql.json(answers)}, closure_answer = ${typed.trim()},
+      score = ${score}, total = ${total},
       reason = ${reason}, submitted_at = now(), violations = violations || ${viol}
     where test_id = ${testId} and roll = ${roll} and status = 'in_progress'`;
   return res.count > 0;

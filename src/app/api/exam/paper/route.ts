@@ -39,7 +39,8 @@ async function handleGET(req: Request) {
         doc: q.doc_key ? { url: fileUrl(q.doc_key), name: q.doc_name, mime: q.doc_mime } : null,
       };
     });
-  const [pack] = await sql<{ n: number }[]>`select 1 as n from student_packs where test_id = ${a.test_id} and roll = ${a.roll}`;
+  const [pack] = await sql<{ closure_token: string }[]>`
+    select closure_token from student_packs where test_id = ${a.test_id} and roll = ${a.roll}`;
   return json({
     title: info?.title ?? "",
     course: info?.course ?? "",
@@ -52,6 +53,8 @@ async function handleGET(req: Request) {
     maxViolations: info?.max_violations ?? 0,
     violations: a.violations.length,
     hasPack: !!pack,
+    needsClosureToken: !!(pack?.closure_token),
+    closureAnswer: a.closure_answer || "",
     questions,
   });
 }

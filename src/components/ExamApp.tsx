@@ -39,6 +39,8 @@ type Paper = {
   maxViolations: number;
   violations: number;
   hasPack?: boolean;
+  needsClosureToken?: boolean;
+  closureAnswer?: string;
   questions: Question[];
 };
 
@@ -61,6 +63,7 @@ type Review = {
   total: number;
   reason: string | null;
   questions: ReviewQ[];
+  closure?: { expected: string; given: string; ok: boolean } | null;
 };
 
 const KEYS = "ABCDEFGH";
@@ -426,9 +429,21 @@ function ReviewPaper({ review, onBack }: { review: Review; onBack: () => void })
             </div>
           </div>
           <p className="muted" style={{ margin: 0 }}>
-            {wrong === 0 ? "All correct." : `${wrong} incorrect · green = right answer · your pick marked if wrong`}
+            {wrong === 0 && (!review.closure || review.closure.ok)
+              ? "All correct."
+              : `${wrong} MCQ incorrect${review.closure && !review.closure.ok ? " · closure token wrong" : ""} · green = right answer`}
           </p>
         </div>
+        {review.closure && (
+          <article className="card pad stack gap-8">
+            <div className="row between gap-12">
+              <span className="eyebrow">Closure token</span>
+              <span className={`pill ${review.closure.ok ? "solid" : ""}`}>{review.closure.ok ? "Correct" : review.closure.given ? "Incorrect" : "Unanswered"}</span>
+            </div>
+            <p className="small muted" style={{ margin: 0 }}>Your answer: <span className="mono">{review.closure.given || "(empty)"}</span></p>
+            <p className="small" style={{ margin: 0 }}>Correct: <span className="mono">{review.closure.expected}</span></p>
+          </article>
+        )}
         <div className="stack gap-20">
           {review.questions.map((q, i) => (
             <article key={q.id} className="card pad stack gap-12">
@@ -478,6 +493,7 @@ function ExamRoom({ paper, onDone }: { paper: Paper; onDone: (d: Done) => void }
   const [doc, setDoc] = useState<Doc | null>(null);
   // Keep the pack on the right whenever the student has files (MCQ + evidence side by side).
   const [packOpen, setPackOpen] = useState(!!paper.hasPack);
+  const [closure, setClosure] = useState(paper.closureAnswer || "");
   const files = usePreloadedFiles(qs);
   const packOnly = qs.length === 0 && !!paper.hasPack;
   const [confirm, setConfirm] = useState(false);
@@ -488,6 +504,7 @@ function ExamRoom({ paper, onDone }: { paper: Paper; onDone: (d: Done) => void }
   const [saveState, setSaveState] = useState<"saved" | "saving" | "offline">("saved");
 
   const answersRef = useRef(answers);
+  const closureRef = useRef(closure);
   const seqRef = useRef(paper.seq);
   const submitted = useRef(false);
   const armed = useRef(false);
@@ -498,12 +515,20 @@ function ExamRoom({ paper, onDone }: { paper: Paper; onDone: (d: Done) => void }
     const seq = ++seqRef.current;
     setSaveState("saving");
     try {
-      await api("/api/exam/save", { method: "POST", body: JSON.stringify({ answers: answersRef.current, seq, violation }) });
+      await api("/api/exam/save", {
+        method: "POST",
+        body: JSON.stringify({
+          answers: answersRef.current,
+          seq,
+          violation,
+          closureAnswer: paper.needsClosureToken ? closureRef.current : undefined,
+        }),
+      });
       setSaveState("saved");
     } catch {
       setSaveState("offline");
     }
-  }, []);
+  }, [paper.needsClosureToken]);
 
   // If a save failed (Wi-Fi blip), keep trying every few seconds with the latest answers until it lands.
   useEffect(() => {
@@ -517,7 +542,11 @@ function ExamRoom({ paper, onDone }: { paper: Paper; onDone: (d: Done) => void }
     submitted.current = true;
     armed.current = false;
     if (saveTimer.current) clearTimeout(saveTimer.current);
-    const body = JSON.stringify({ answers: answersRef.current, reason });
+    const body = JSON.stringify({
+      answers: answersRef.current,
+      reason,
+      closureAnswer: paper.needsClosureToken ? closureRef.current : undefined,
+    });
     try {
       const r = await api<Done>("/api/exam/submit", { method: "POST", body });
       onDone(r);
@@ -526,7 +555,7 @@ function ExamRoom({ paper, onDone }: { paper: Paper; onDone: (d: Done) => void }
       navigator.sendBeacon?.("/api/exam/submit", new Blob([body], { type: "text/plain" }));
       onDone({ reason });
     }
-  }, [onDone]);
+  }, [onDone, paper.needsClosureToken]);
 
   /* ---------- Violations ---------- */
   const violation = useCallback((kind: string) => {
@@ -731,6 +760,29 @@ function ExamRoom({ paper, onDone }: { paper: Paper; onDone: (d: Done) => void }
                   </button>
                 ))}
               </div>
+              {paper.needsClosureToken && idx === qs.length - 1 && (
+                <div className="card pad stack gap-8" style={{ marginTop: 8 }}>
+                  <div className="eyebrow">Closure token</div>
+                  <p className="small muted" style={{ margin: 0 }}>
+                    Find the closure token in the final evidence record and type it exactly here. It counts toward your score.
+                  </p>
+                  <input
+                    className="input"
+                    style={{ height: 44, fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace" }}
+                    value={closure}
+                    spellCheck={false}
+                    autoComplete="off"
+                    placeholder="e.g. TOKEN-A001-123456"
+                    onChange={(e) => {
+                      const v = e.target.value;
+                      setClosure(v);
+                      closureRef.current = v;
+                      if (saveTimer.current) clearTimeout(saveTimer.current);
+                      saveTimer.current = setTimeout(() => save(), 500);
+                    }}
+                  />
+                </div>
+              )}
               <div className="row between" style={{ marginTop: "auto", paddingTop: 24 }}>
                 <button className="btn ghost" onClick={() => setIdx((i) => Math.max(0, i - 1))} disabled={idx === 0}>Previous</button>
                 {answers[q.id] !== undefined && <button className="link small muted" onClick={() => choose(q.id, answers[q.id])}>Clear answer</button>}
@@ -754,8 +806,26 @@ function ExamRoom({ paper, onDone }: { paper: Paper; onDone: (d: Done) => void }
             <p className="muted">
               {packOnly
                 ? "This records that you finished. You cannot reopen your files after submitting."
-                : `You have answered ${answered} of ${qs.length} questions${unanswered ? `; ${unanswered} are unanswered` : ""}${flags.size ? ` and ${flags.size} are marked for review` : ""}. You cannot change answers after submitting.`}
+                : `You have answered ${answered} of ${qs.length} questions${unanswered ? `; ${unanswered} are unanswered` : ""}${flags.size ? ` and ${flags.size} are marked for review` : ""}${paper.needsClosureToken ? (closure.trim() ? "; closure token entered" : "; closure token still empty") : ""}. You cannot change answers after submitting.`}
             </p>
+            {paper.needsClosureToken && (
+              <div className="field" style={{ marginTop: 8 }}>
+                <label className="label" htmlFor="closure-confirm">Closure token</label>
+                <input
+                  id="closure-confirm"
+                  className="input"
+                  style={{ height: 44, fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace" }}
+                  value={closure}
+                  spellCheck={false}
+                  autoComplete="off"
+                  onChange={(e) => {
+                    const v = e.target.value;
+                    setClosure(v);
+                    closureRef.current = v;
+                  }}
+                />
+              </div>
+            )}
             <div className="row gap-12" style={{ justifyContent: "flex-end" }}>
               <button className="btn ghost" onClick={() => setConfirm(false)}>Keep working</button>
               <button className="btn" onClick={() => submit("Submitted by student")}>Submit</button>

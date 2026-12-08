@@ -87,6 +87,7 @@ a { color: inherit; }
 
 /* ---------- Exam ---------- */
 .locked, .locked * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.locked input, .locked textarea { -webkit-user-select: text; user-select: text; }
 .locked img { -webkit-user-drag: none; pointer-events: none; }
 .exam { height: 100vh; display: grid; grid-template-rows: 60px 1fr; background: var(--bg); }
 .exam-top { display: flex; align-items: center; gap: 20px; padding: 0 24px; border-bottom: 1px solid var(--line); }

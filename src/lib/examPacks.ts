@@ -56,13 +56,13 @@ export async function installExamPacks(sql: Sql, data: ExamPacksPayload) {
     const [t] = await sql<{ id: number }[]>`
       insert into tests (course_id, title, count, duration_min, open, max_violations, instructions)
       values (${homeId}, ${title}, 30, 120, false, 0,
-        ${"Open Your files. Start from the Case folder brief (NNN.txt). Follow the evidence paths in each option. Enter A–D in the portal. No terminal."})
+        ${"Open Your files on the right. Start from the Case brief. Follow evidence paths in each option. Enter A–D in the portal, then type the closure token from the final record. No terminal."})
       returning id`;
     testId = t.id;
   }
   // Always 30 personal MCQs for this exam; keep packs + questions in sync on re-unlock.
   await sql`update tests set count = 30, duration_min = 120,
-    instructions = ${"Open Your files. Start from the Case folder brief (NNN.txt). Follow the evidence paths in each option. Enter A–D in the portal. No terminal."}
+    instructions = ${"Open Your files on the right. Start from the Case brief. Follow evidence paths in each option. Enter A–D in the portal, then type the closure token from the final record. No terminal."}
     where id = ${testId}`;
   for (const cid of courseIds) {
     await sql`insert into test_courses (test_id, course_id) values (${testId}, ${cid}) on conflict do nothing`;
@@ -80,7 +80,9 @@ export async function installExamPacks(sql: Sql, data: ExamPacksPayload) {
       const bytes = archive[key];
       if (!bytes) throw new Error(`Missing pack in archive for ${s.roll}`);
       const files = extractZip(bytes);
-      await savePack(sql, testId!, s.roll, `${s.caseId}.zip`, files);
+      const caseKey = String(s.caseId).replace(/^Case-/i, "").padStart(3, "0");
+      const token = answerKey.get(caseKey)?.token || "";
+      await savePack(sql, testId!, s.roll, `${s.caseId}.zip`, files, token);
 
       const briefPath = findBriefPath(
         files.map((f) => f.path),

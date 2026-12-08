@@ -2,6 +2,7 @@ import { db } from "@/lib/db";
 import { examGate, OFF_CAMPUS } from "@/lib/gate";
 import { fail, json } from "@/lib/http";
 import type { Answers, Item } from "@/lib/exam";
+import { tokensMatch } from "@/lib/exam";
 import { route } from "@/lib/retry";
 
 type Q = { id: number; text: string; options: string[]; correct: number };
@@ -30,11 +31,23 @@ async function handlePOST(req: Request) {
     score: number | null;
     total: number | null;
     reason: string | null;
+    closure_answer: string;
   }[]>`
-    select status, items, answers, score, total, reason
+    select status, items, answers, score, total, reason, closure_answer
     from attempts where test_id = ${testId} and roll = ${st.roll}`;
   if (!a) return fail("No attempt found for this test.", 404);
   if (a.status !== "submitted") return fail("Review is available after you submit.", 409);
+
+  const [pack] = await sql<{ closure_token: string }[]>`
+    select closure_token from student_packs where test_id = ${testId} and roll = ${st.roll}`;
+  const expectedToken = pack?.closure_token || "";
+  const closure = expectedToken
+    ? {
+        expected: expectedToken,
+        given: a.closure_answer || "",
+        ok: tokensMatch(expectedToken, a.closure_answer || ""),
+      }
+    : null;
 
   const ids = a.items.map((i) => i.q);
   const rows = await sql<Q[]>`
@@ -77,6 +90,7 @@ async function handlePOST(req: Request) {
     total: a.total ?? questions.length,
     reason: a.reason,
     questions,
+    closure,
   });
 }
 
