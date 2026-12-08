@@ -1,0 +1,11 @@
+node_modules
+.next
+.env*
+!.env.example
+public/pdf.worker.min.mjs
+ADMIN_CREDENTIALS.txt
+*.tsbuildinfo
+next-env.d.ts
+data
+test-data
+ROSTER_PASSPHRASES.txt

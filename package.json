@@ -1,0 +1,34 @@
+{
+  "name": "class-exam-portal",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "start": "node server.mjs",
+    "build": "next build",
+    "dev": "next dev -p 3000",
+    "postinstall": "node -e \"require('fs').copyFileSync('node_modules/pdfjs-dist/build/pdf.worker.min.mjs','public/pdf.worker.min.mjs')\"",
+    "typecheck": "tsc --noEmit",
+    "seal-roster": "node scripts/seal-roster.mjs",
+    "test:api": "node --env-file=.env.local scripts/e2e.mjs",
+    "test:browser": "node --env-file=.env.local scripts/e2e-browser.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.2",
+    "next": "^16.4.6",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "playwright-core": "^1.65.2",
+    "typescript": "^7.0.2"
+  },
+  "description": "Local-network exam server for college labs: randomised MCQ papers, full-screen lockdown, live results.",
+  "engines": {
+    "node": ">=20.11"
+  }
+}
