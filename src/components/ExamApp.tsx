@@ -718,6 +718,27 @@ function ExamRoom({ paper, onDone }: { paper: Paper; onDone: (d: Done) => void }
                 Show your files
               </button>
             )}
+            {paper.needsClosureToken && (
+              <div className="stack gap-8" style={{ marginTop: 4 }}>
+                <div className="eyebrow">Closure token</div>
+                <p className="small muted" style={{ margin: 0 }}>From the final evidence record. +1 mark.</p>
+                <input
+                  className="input"
+                  style={{ height: 40, fontSize: 13, fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace" }}
+                  value={closure}
+                  spellCheck={false}
+                  autoComplete="off"
+                  placeholder="Paste / type token"
+                  onChange={(e) => {
+                    const v = e.target.value;
+                    setClosure(v);
+                    closureRef.current = v;
+                    if (saveTimer.current) clearTimeout(saveTimer.current);
+                    saveTimer.current = setTimeout(() => save(), 500);
+                  }}
+                />
+              </div>
+            )}
           </aside>
         )}
 
