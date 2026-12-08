@@ -1,4 +1,10 @@
 import { unzipSync } from "fflate";
+import {
+  findBriefPath,
+  gradeCaseQuestions,
+  loadAnswerKey,
+  parseCaseBrief,
+} from "./caseQuestions";
 import type { Sql } from "./db";
 import { extractZip, savePack } from "./packs";
 
@@ -13,11 +19,14 @@ export type ExamPacksPayload = {
     students: { roll: string; reg: string; name: string; caseId: string; zipName: string }[];
   }[];
   archive: string; // base64 zip: manifest.json + packs/<roll>.zip
+  /** Optional: caseId → { answers: ["B",…], token?, section? }. Else roster/srijanee-cyber-answers.csv. */
+  answers?: Record<string, unknown>;
 };
 
-/** Ensures courses/students exist, creates the shared exam test, and loads every student's case pack. */
+/** Ensures courses/students exist, creates the shared exam test, and loads every student's case pack + MCQs. */
 export async function installExamPacks(sql: Sql, data: ExamPacksPayload) {
   if (data.kind !== "exam-packs/1") throw new Error("Not an exam-packs file");
+  const answerKey = loadAnswerKey(data.answers);
   const archive = unzipSync(Buffer.from(data.archive, "base64"));
   const courseIds: number[] = [];
 
@@ -47,15 +56,24 @@ export async function installExamPacks(sql: Sql, data: ExamPacksPayload) {
     const [t] = await sql<{ id: number }[]>`
       insert into tests (course_id, title, count, duration_min, open, max_violations, instructions)
       values (${homeId}, ${title}, 30, 120, false, 0,
-        ${"Open Your files. Start from the Case folder / 001.txt (or the path in the brief). Enter answers A–D in the portal as instructed. No terminal."})
+        ${"Open Your files. Start from the Case folder brief (NNN.txt). Follow the evidence paths in each option. Enter A–D in the portal. No terminal."})
       returning id`;
     testId = t.id;
   }
+  // Always 30 personal MCQs for this exam; keep packs + questions in sync on re-unlock.
+  await sql`update tests set count = 30, duration_min = 120,
+    instructions = ${"Open Your files. Start from the Case folder brief (NNN.txt). Follow the evidence paths in each option. Enter A–D in the portal. No terminal."}
+    where id = ${testId}`;
   for (const cid of courseIds) {
     await sql`insert into test_courses (test_id, course_id) values (${testId}, ${cid}) on conflict do nothing`;
   }
 
+  // Re-install replaces packs and personal questions; wipe in-progress attempts for a clean paper.
+  await sql`delete from attempts where test_id = ${testId}`;
+  await sql`delete from questions where test_id = ${testId} and roll is not null`;
+
   let loaded = 0;
+  let questions = 0;
   for (const sec of data.sections) {
     for (const s of sec.students) {
       const key = `packs/${s.roll}.zip`;
@@ -63,9 +81,31 @@ export async function installExamPacks(sql: Sql, data: ExamPacksPayload) {
       if (!bytes) throw new Error(`Missing pack in archive for ${s.roll}`);
       const files = extractZip(bytes);
       await savePack(sql, testId!, s.roll, `${s.caseId}.zip`, files);
+
+      const briefPath = findBriefPath(
+        files.map((f) => f.path),
+        s.caseId,
+      );
+      if (!briefPath) throw new Error(`No case brief in pack for ${s.roll} (case ${s.caseId})`);
+      const brief = files.find((f) => f.path === briefPath)!;
+      const parsed = parseCaseBrief(Buffer.from(brief.data).toString("utf8"));
+      const graded = gradeCaseQuestions(s.caseId, parsed, answerKey);
+      for (const q of graded) {
+        const text = `Q${String(q.num).padStart(2, "0")}. ${q.text}`;
+        await sql`insert into questions (test_id, roll, text, options, correct)
+                  values (${testId}, ${s.roll}, ${text}, ${sql.json(q.options)}, ${q.correct})`;
+        questions++;
+      }
       loaded++;
     }
   }
 
-  return { testId: testId!, teacher: data.teacher, title, courses: data.sections.map((s) => s.name), packs: loaded };
+  return {
+    testId: testId!,
+    teacher: data.teacher,
+    title,
+    courses: data.sections.map((s) => s.name),
+    packs: loaded,
+    questions,
+  };
 }

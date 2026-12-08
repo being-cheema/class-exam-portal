@@ -10,11 +10,16 @@ async function handleGET(_req: Request, { params }: Ctx) {
   const no = await guardAdmin();
   if (no) return no;
   const sql = await db();
+  const testId = toId((await params).id);
+  // Shared pool only in the editor. Per-student case MCQs are loaded with packs (too many to list).
   const rows = await sql`
     select q.id, q.text, q.options, q.correct, q.image_id, q.doc_id, d.name as doc_name, d.mime as doc_mime,
            (select key from media i where i.id = q.image_id) as image_key, d.key as doc_key
-    from questions q left join media d on d.id = q.doc_id where q.test_id = ${toId((await params).id)} order by q.id`;
-  return json(rows);
+    from questions q left join media d on d.id = q.doc_id
+    where q.test_id = ${testId} and q.roll is null order by q.id`;
+  const [{ personal }] = await sql<{ personal: number }[]>`
+    select count(*)::int as personal from questions where test_id = ${testId} and roll is not null`;
+  return json({ questions: rows, personal });
 }
 
 /** Body: one question, or { questions: [...] } for bulk import. */
@@ -45,7 +50,8 @@ async function handleDELETE(_req: Request, { params }: Ctx) {
   const no = await guardAdmin();
   if (no) return no;
   const sql = await db();
-  await sql`delete from questions where test_id = ${toId((await params).id)}`;
+  // Shared pool only — per-student case MCQs stay until packs are re-unlocked.
+  await sql`delete from questions where test_id = ${toId((await params).id)} and roll is null`;
   await pruneMedia(sql);
   return json({ ok: true });
 }

@@ -1,0 +1,2002 @@
+[
+  {
+    "question": "A Jupyter notebook is built out of cells. Which two kinds of cell does it have?",
+    "options": [
+      "Input cells and output cells",
+      "Text cells and number cells",
+      "Markdown cells and code cells",
+      "Function cells and variable cells"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "Which key combination runs the selected cell and then moves to the next cell?",
+    "options": [
+      "Shift + Enter",
+      "Ctrl + Enter",
+      "Alt + Enter",
+      "Tab + Enter"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "How does Ctrl + Enter (Cmd + Enter on a Mac) differ from Shift + Enter in Jupyter?",
+    "options": [
+      "It runs every cell in the notebook",
+      "It runs the cell but keeps you on the same cell instead of moving down",
+      "It restarts the kernel before running the cell",
+      "It runs the cell without showing any output"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "In Jupyter, what is the kernel?",
+    "options": [
+      "The menu bar at the top of the notebook",
+      "The file that stores the notebook on disk",
+      "The running Python process that actually executes your code and remembers your variables",
+      "The browser tab in which the notebook is displayed"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "The kernel remembers variables in which order?",
+    "options": [
+      "The order in which the cells were run, not the order in which they appear on the page",
+      "The order in which the cells appear from top to bottom on the page",
+      "Alphabetical order of the variable names",
+      "The order in which the variables were last printed"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "A notebook starts giving confusing errors such as variables that seem to have the wrong value. What is the recommended fix?",
+    "options": [
+      "Restart the kernel and run all cells from the top",
+      "Delete the notebook and start a new one",
+      "Reinstall Python on the machine",
+      "Run only the last cell again"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "What is an interpreter?",
+    "options": [
+      "A program that converts source code into a standalone executable before it runs",
+      "A program that reads and runs code line by line instead of compiling the whole program into machine code first",
+      "A tool that checks the spelling of variable names",
+      "A library that translates Python into other languages"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "Which statement best describes how Python marks blocks of code such as the body of an if statement or a loop?",
+    "options": [
+      "By indentation, with a colon at the end of the line that opens the block",
+      "By curly braces around the block",
+      "By the keywords begin and end",
+      "By a semicolon at the end of each line"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "What is the main difference between Anaconda and Miniconda?",
+    "options": [
+      "Anaconda works only on Windows and Miniconda only on Linux",
+      "Anaconda ships with hundreds of data science packages pre-installed, while Miniconda installs only what you explicitly ask for",
+      "Miniconda is a paid product and Anaconda is free",
+      "Anaconda can only run notebooks and Miniconda can only run scripts"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "Why do we create a separate Python environment (such as the cs1737 environment) for a course or project?",
+    "options": [
+      "To make the code run faster",
+      "To avoid having to import any libraries",
+      "To encrypt the code so that others cannot read it",
+      "To keep its Python version and package versions isolated so that different projects do not conflict"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "What is the difference between a library and a package in everyday Python usage?",
+    "options": [
+      "A library is a collection of reusable code, and a package is how it is organised and distributed so that pip or conda can install it; people often use the words interchangeably",
+      "A library only works with Python and a package works with every language",
+      "A package is always larger than a library",
+      "A library is installed with pip and a package is installed with the import statement"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "Which set of libraries is the usual toolkit for data science in Python?",
+    "options": [
+      "Flask, Django, Tkinter and Pygame",
+      "NumPy, Flask, Tkinter and Pygame",
+      "NumPy, Pandas, Matplotlib and scikit-learn",
+      "Pandas, Django, Pygame and Selenium"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "Which option lists the five steps of the data science process in the correct order?",
+    "options": [
+      "Get the data, model the data, ask a question, explore the data, communicate the results",
+      "Explore the data, ask a question, get the data, communicate the results, model the data",
+      "Ask a question, model the data, get the data, explore the data, communicate the results",
+      "Ask a question, get the data, explore the data, model the data, communicate the results"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "Why is the data science process described as a cycle and not a straight line?",
+    "options": [
+      "Because the same five steps must always be repeated exactly three times",
+      "Because every project ends by deleting the data and starting again",
+      "Because the steps can be done in any order without affecting the results",
+      "Exploring the data often sends you back to ask a sharper question, and modelling can reveal data problems that send you back to cleaning"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "Which statement about data science and machine learning is correct?",
+    "options": [
+      "Machine learning is one tool within data science, which also covers data collection, cleaning, exploration and communication",
+      "Data science and machine learning mean exactly the same thing",
+      "Machine learning is the broader field and data science is a part of it",
+      "Data science only starts after a machine learning model has been trained"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "Which two areas make up statistics, as described in the course?",
+    "options": [
+      "Supervised statistics and unsupervised statistics",
+      "Structured statistics and unstructured statistics",
+      "Descriptive statistics and inferential statistics",
+      "Numerical statistics and categorical statistics"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "What is metadata?",
+    "options": [
+      "The largest column of a dataset",
+      "A copy of the dataset kept as a backup",
+      "Information that describes a dataset, such as how it was collected and what each variable means",
+      "The statistical summary of the numeric columns"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "Which of the following should a good README file record about a dataset?",
+    "options": [
+      "How the data were collected, any legal or ethical considerations, the file format and what every variable means",
+      "Only the number of rows in the dataset",
+      "The programming language used by the analyst",
+      "The names of the people who will be graded on it"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "A bibliographic database whose entries each follow a predefined structure (author, title, year) is an example of:",
+    "options": [
+      "Structured data, because each entry follows a clear predefined structure even though it is not a single flat table",
+      "Unstructured data, because it is not stored in one spreadsheet",
+      "Unstructured data, because it contains text",
+      "Metadata, because it describes books"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "In tidy data, what does each column and each row represent?",
+    "options": [
+      "Each column is one observation and each row is one variable",
+      "Each column is one table and each row is one file",
+      "Each column holds several variables and each row holds one value",
+      "Each column is exactly one variable and each row is exactly one observation"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "A table has the columns Sex, Under 1 yr, 1-2 yrs and 2+ yrs, each holding a count. Why is it messy, and which Pandas function reshapes it into tidy form?",
+    "options": [
+      "It has too few rows, and merge() reshapes it",
+      "It has missing values, and fillna() reshapes it",
+      "It has duplicate rows, and drop_duplicates() reshapes it",
+      "The column headings are values of a variable (Age), and melt() reshapes it"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "The variable Age band with values Under 1 year, 1-2 years and 2+ years is best described as:",
+    "options": [
+      "Continuous numerical, because it contains numbers",
+      "Nominal categorical, because the categories have no order",
+      "Ordinal, because the categories have a natural order",
+      "A string variable, because it is free text"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "Why is plain integer coding (0 = Apple, 1 = Orange, 2 = Lemon) a poor way to feed an unordered category to many algorithms?",
+    "options": [
+      "It uses too much memory",
+      "Integers cannot be stored in a DataFrame",
+      "It makes the column categorical instead of numerical",
+      "It implies an order or ranking between categories that does not exist"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "A categorical column has 4 categories. How many one-hot columns are actually needed to represent it without redundancy?",
+    "options": [
+      "4, because every category needs exactly one column and none may be dropped",
+      "3, because one category can be the default when all the others are 0",
+      "1, because one column can hold all four categories",
+      "2, because categories are always encoded in pairs"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "The COMPAS case is discussed in the course mainly to show that:",
+    "options": [
+      "Machine learning models are always unbiased",
+      "Different, individually reasonable definitions of fairness can conflict, so measuring bias is not always simple",
+      "Risk scores should never be calculated for any decision",
+      "Bias can only arise from deliberate misconduct by the analyst"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "A weight column that contains values such as 210g and 0.21kg instead of plain numbers is an example of which data problem?",
+    "options": [
+      "Duplicated data",
+      "Mixed text and numbers",
+      "Faulty sensor data",
+      "Mislabelled data"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "What does exploratory data analysis (EDA) mean?",
+    "options": [
+      "Looking at a dataset before committing to an analysis, checking its shape, types, ranges and anything missing or strange",
+      "Building the final predictive model",
+      "Writing the final report for the client",
+      "Deleting the rows that look unusual"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "Why does refining a vague question such as What does this data tell us? matter in the data science process?",
+    "options": [
+      "Vague questions always cause Python errors",
+      "Specific questions allow the analyst to skip data cleaning",
+      "Specific questions guarantee that the result will be statistically significant",
+      "A specific, checkable question (for example, do students who sleep more score higher on average?) can actually be tested with the data"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "What does this print? print(7 // 2, 7 / 2)",
+    "options": [
+      "3.5 3",
+      "3 3.5",
+      "3 3",
+      "4 3.5"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "What does print('Data' * 2 + '!') display?",
+    "options": [
+      "Data2!",
+      "Data Data!",
+      "DataData!",
+      "DataData2"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "With marks = 76, the code if marks >= 90: print('A') elif marks >= 75: print('B') elif marks >= 50: print('C') else: print('Fail') prints:",
+    "options": [
+      "A",
+      "C",
+      "Fail",
+      "B"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "What does this print? total = 0; for i in range(1, 11): total = total + i; print(total)",
+    "options": [
+      "55",
+      "45",
+      "66",
+      "10"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "What is the last number produced by range(1, 11)?",
+    "options": [
+      "10",
+      "11",
+      "9",
+      "1"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "What is the difference between print and return inside a function?",
+    "options": [
+      "print stores a value for later and return displays it",
+      "print displays a value on the screen, while return hands a value back so it can be stored and reused",
+      "Both do exactly the same thing",
+      "return can only be used with numbers and print only with text"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "Which error message usually means that you used a variable before creating it, or misspelled its name?",
+    "options": [
+      "IndentationError",
+      "SyntaxError: invalid syntax",
+      "TypeError: can only concatenate str (not int) to str",
+      "NameError: name 'x' is not defined"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "What does this code do? 'Age: ' + 19",
+    "options": [
+      "It prints Age: 19",
+      "It prints Age: followed by 19 with no space",
+      "It prints 19 followed by Age:",
+      "It raises a TypeError, because text and a number cannot be joined with +"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "After score = 40; bonus = 5; score = score + bonus; bonus = bonus * 2, what are score and bonus?",
+    "options": [
+      "45 and 5",
+      "40 and 10",
+      "50 and 10",
+      "45 and 10"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "What does this print? a = [1, 2]; b = a; b.append(3); print(a)",
+    "options": [
+      "[1, 2]",
+      "[1, 2, 3]",
+      "[3]",
+      "[1, 2, [3]]"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "What is the difference between a list and a string when you try to change one item?",
+    "options": [
+      "A string is mutable and a list is not",
+      "Both are mutable",
+      "Neither can be changed after creation",
+      "A list is mutable, so an item can be changed in place, but a string cannot be changed this way"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "What does [n ** 2 for n in range(1, 6)] produce?",
+    "options": [
+      "[1, 2, 3, 4, 5]",
+      "[2, 4, 6, 8, 10]",
+      "[1, 4, 9, 16, 25, 36]",
+      "[1, 4, 9, 16, 25]"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "Given nums = [4, 8, 15, 16, 23, 42], which list comprehension keeps only the even numbers, and what does it return?",
+    "options": [
+      "[n for n in nums if n % 2 == 1] returns [4, 8, 16, 42]",
+      "[n for n in nums if n / 2 == 0] returns [4, 8, 16, 42]",
+      "[n for n in nums if n % 2 == 0] returns [4, 8, 16, 42]",
+      "[n for n in nums if n % 2 == 0] returns [15, 23]"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "With prices = {'apple': 40, 'mango': 90, 'kiwi': 120}, what does prices.get('banana', 0) return?",
+    "options": [
+      "None",
+      "A KeyError",
+      "90",
+      "0"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "With a = {1, 2, 3, 4} and b = {3, 4, 5, 6}, what are a & b and a | b?",
+    "options": [
+      "{1, 2, 3, 4, 5, 6} and {3, 4}",
+      "{1, 2} and {5, 6}",
+      "{3, 4} and {1, 2, 5, 6}",
+      "{3, 4} and {1, 2, 3, 4, 5, 6}"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "What does this print? def safe_divide(a, b): try: return a / b except ZeroDivisionError: return None, then print(safe_divide(10, 0))",
+    "options": [
+      "None",
+      "0",
+      "inf",
+      "The program crashes with ZeroDivisionError"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "In a try / except / else / finally statement, which block always runs, whether or not an error occurred?",
+    "options": [
+      "else",
+      "except",
+      "finally",
+      "try"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "In Lab 1, timing L.insert(0, 0) against L.append(0) on a long list shows insert at the front is slower. Why?",
+    "options": [
+      "Every element after the insertion point has to shift one position, while append just adds to the end",
+      "Insert uses a slower processor",
+      "Append creates a new list each time",
+      "Lists are stored in sorted order so insert must re-sort them"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "Why is checking 999999 in my_set much faster than checking 999999 in my_list for a large collection?",
+    "options": [
+      "Sets are always stored on the GPU",
+      "Sets are implemented with hash tables, giving lookup in roughly constant time, while a list is searched item by item",
+      "Lists cannot be searched at all",
+      "Sets are sorted, so binary search is used on them every time"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "What is the output of scores = [78, 85, 92, 60, 74, 88, 95, 69]; mean = sum(scores) / len(scores); print(mean)?",
+    "options": [
+      "80",
+      "81.5",
+      "641",
+      "80.125"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "How many of the scores [78, 85, 92, 60, 74, 88, 95, 69] are above their mean?",
+    "options": [
+      "3",
+      "5",
+      "4",
+      "8"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "What does the regex pattern \\d+ match?",
+    "options": [
+      "One or more consecutive digits",
+      "Exactly one digit",
+      "Zero or more letters",
+      "Any single character"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "What is the difference between * and + in a regular expression?",
+    "options": [
+      "* means one or more and + means zero or more",
+      "* means zero or more of the previous item, while + means one or more",
+      "* matches any character and + matches only digits",
+      "They mean exactly the same thing"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "Why must you write \\. and not just . to match a literal full stop in a regex?",
+    "options": [
+      "A bare . matches only digits",
+      "A bare . is a syntax error",
+      "A bare . matches the end of the string",
+      "A bare . matches any single character, so the backslash is needed to make it literal"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "What do ^ at the start of a pattern and ^ at the start of a character class like [^abc] mean?",
+    "options": [
+      "Negation in both cases",
+      "End-of-string anchor in both cases",
+      "Repeat-zero-times in the first case and repeat-once in the second",
+      "Start-of-string anchor in the first case, and negation (not these characters) in the second"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "What does re.findall(r'\\d+', 'The squirrel weighed 320g and was 211mm long.') return?",
+    "options": [
+      "['3', '2', '0', '2', '1', '1']",
+      "[320, 211]",
+      "'320'",
+      "['320', '211']"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "What does re.sub(r'\\d+', '#', 'The squirrel weighed 320g and was 211mm long.') return?",
+    "options": [
+      "The squirrel weighed #g and was #mm long.",
+      "The squirrel weighed ### and was ###.",
+      "The squirrel weighed #g and was 211mm long.",
+      "The squirrel weighed 320g and was 211mm long."
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "For price_text = 'Price: $45.99', what is re.search(r'\\$(\\d+\\.\\d+)', price_text).group(1)?",
+    "options": [
+      "$45.99",
+      "Price: $45.99",
+      "45.99",
+      "45"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "How does re.match differ from re.search?",
+    "options": [
+      "re.match only checks the very start of the string, while re.search looks for the first match anywhere",
+      "re.match returns every match and re.search returns only one",
+      "re.match works only on numbers",
+      "They are identical"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "Why should regex patterns in Python normally be written as raw strings such as r'\\d+'?",
+    "options": [
+      "So that Python does not treat the backslash as its own escape character before the regex engine sees it",
+      "Because raw strings run faster",
+      "Because regex only works on raw bytes",
+      "Because normal strings cannot contain digits"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "Why does np.array([1, 2, 3]) + 5 work, while [1, 2, 3] + 5 raises an error?",
+    "options": [
+      "Lists are immutable so they cannot be changed",
+      "NumPy arrays support vectorised element-wise operations, while a list cannot be added to a number",
+      "NumPy converts all numbers to strings first",
+      "The + operator is disabled for lists of integers"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "Why is NumPy much faster than a Python loop for adding 5 to 100,000 numbers?",
+    "options": [
+      "NumPy skips the numbers that are not needed",
+      "NumPy rounds the numbers so the arithmetic is simpler",
+      "The data sit in one contiguous fixed-type block and the operation runs in pre-compiled C code as one bulk step",
+      "NumPy runs the loop on several computers at once"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "What does np.linspace(0, 1, 5) return?",
+    "options": [
+      "array([0.2, 0.4, 0.6, 0.8, 1. ])",
+      "array([0. , 0.2, 0.4, 0.6, 0.8])",
+      "array([0. , 0.25, 0.5 , 0.75, 1. ])",
+      "array([0.25, 0.5 , 0.75, 1. ])"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "For a = np.arange(1, 13).reshape(3, 4), what is a[1, 2]?",
+    "options": [
+      "6",
+      "7",
+      "10",
+      "3"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "For a = np.arange(1, 13).reshape(3, 4), what does a[:, 1] return?",
+    "options": [
+      "array([1, 2, 3, 4])",
+      "array([5, 6, 7, 8])",
+      "array([ 1, 5, 9])",
+      "array([ 2, 6, 10])"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "For a = np.arange(1, 13).reshape(3, 4), what does a[a > 6] return?",
+    "options": [
+      "array([[ 9, 10, 11, 12]])",
+      "array([ 7, 8, 9, 10, 11, 12])",
+      "array([ 6, 7, 8, 9, 10, 11, 12])",
+      "array([False, False, True])"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "For a = np.arange(1, 13).reshape(3, 4), what does a[(a > 3) & (a % 2 == 0)] return?",
+    "options": [
+      "array([ 5, 7, 9, 11])",
+      "array([ 2, 4, 6, 8, 10, 12])",
+      "array([ 4, 5, 6, 7, 8, 9, 10, 11, 12])",
+      "array([ 4, 6, 8, 10, 12])"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "What does np.array([7, 8]) / 2 return, compared with np.array([7, 8]) // 2?",
+    "options": [
+      "array([3, 4]) and array([3.5, 4. ])",
+      "array([3.5, 4. ]) and array([3.5, 4. ])",
+      "array([3, 4]) and array([3, 4])",
+      "array([3.5, 4. ]) and array([3, 4])"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "A slice of a NumPy array such as a[0:2, 1:3] is a view. What happens if you edit the slice?",
+    "options": [
+      "The original array is changed too, unless you take a .copy() first",
+      "Nothing, because slices are always independent copies",
+      "The program raises an error",
+      "The original array is deleted"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "In a DataFrame df with the default 0, 1, 2, ... index, what is the difference between df.loc[2] and df.iloc[2]?",
+    "options": [
+      "loc selects columns and iloc selects rows",
+      "loc selects by position and iloc by label",
+      "They give the same row here, but loc selects by label and iloc by position",
+      "iloc always returns the last row"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "What is the average Score for the five students in the Lab 2 example table (Scores 65, 88, 55, 79, 70)?",
+    "options": [
+      "71.4",
+      "70.0",
+      "72.4",
+      "357"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "How many students have a Score of 70 or more in the Lab 2 example table (Scores 65, 88, 55, 79, 70)?",
+    "options": [
+      "2",
+      "4",
+      "3",
+      "5"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "What does df[['Name', 'Score']] return?",
+    "options": [
+      "A Series with the two columns joined",
+      "A list of two strings",
+      "A DataFrame with the two columns",
+      "An error, because two columns cannot be selected together"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "Which line correctly keeps students with Study Hours greater than 2 and Score of at least 70 in df?",
+    "options": [
+      "df[df['Study Hours'] > 2 and df['Score'] >= 70]",
+      "df[(df['Study Hours'] > 2) & (df['Score'] >= 70)]",
+      "df[df['Study Hours'] > 2 & df['Score'] >= 70]",
+      "df[df['Study Hours'] > 2, df['Score'] >= 70]"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "Why does df[df['Study Hours'] > 2 and df['Score'] >= 70] fail with a ValueError about the truth value of a Series?",
+    "options": [
+      "Because Study Hours is not a numeric column",
+      "Because Score has missing values",
+      "The Python keyword and cannot combine two whole Series; element-wise & with parentheses is needed",
+      "Because boolean filters must use .loc and cannot use brackets"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "How does Pandas represent a missing value, and which method returns True wherever a value is missing?",
+    "options": [
+      "0, and .iszero()",
+      "An empty string, and .isblank()",
+      "-1, and .isnegative()",
+      "NaN (Not a Number), and .isna()"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "A column holds Price = [10.0, NaN, 5.0, NaN]. What does Price.fillna(Price.mean()) give for the missing entries?",
+    "options": [
+      "0",
+      "5.0",
+      "10.0",
+      "7.5"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "Filling a missing value with the column mean instead of dropping the row is a trade-off because it:",
+    "options": [
+      "Loses that row entirely",
+      "Keeps every row but introduces a small bias toward the average",
+      "Always raises an error",
+      "Changes the column into text"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "For orders with Price = [10.0, NaN, 5.0, NaN], how many rows are left after orders.dropna()?",
+    "options": [
+      "2",
+      "0",
+      "1",
+      "4"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "A DataFrame has one exact duplicate row. Which call counts the duplicates and which removes them?",
+    "options": [
+      "df.dupes() counts, and df.remove() removes",
+      "df.isna().sum() counts, and df.dropna() removes",
+      "df.count() counts, and df.unique() removes",
+      "df.duplicated().sum() counts, and df.drop_duplicates() removes"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "Why do we add .copy() right after dropping duplicates or filtering a DataFrame, before editing it?",
+    "options": [
+      "To make the DataFrame larger",
+      "To convert the DataFrame into a NumPy array",
+      "To avoid a SettingWithCopyWarning, because the edits then apply to an independent table",
+      "To sort the rows alphabetically"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "Which join keeps only the rows that have a matching key in both tables?",
+    "options": [
+      "left",
+      "inner",
+      "right",
+      "outer"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "characteristics has names Jakub, Fiona, Cameron and times has names Fiona, Fiona, Cameron, Lily. How many rows does an inner merge on Name return?",
+    "options": [
+      "2",
+      "4",
+      "5",
+      "3"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "With the same two tables (names Jakub, Fiona, Cameron on the left; Fiona, Fiona, Cameron, Lily on the right), how many rows does a left merge on Name return, and what happens to Jakub?",
+    "options": [
+      "3 rows, and Jakub is dropped",
+      "4 rows, and Jakub is kept with NaN for the time",
+      "4 rows, and Lily is kept with NaN for the weight",
+      "5 rows, and both Jakub and Lily are kept"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "Which join type keeps rows whose key appears in either table, filling gaps with NaN?",
+    "options": [
+      "inner",
+      "outer",
+      "left",
+      "right"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "In df.groupby('Category')['Total'].agg(['mean', 'sum', 'count']), what does count give for each group?",
+    "options": [
+      "The total money spent in the group",
+      "The number of unique items in the group",
+      "The average price in the group",
+      "The number of non-missing Total values, which is the number of orders in that group"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "Which three steps make up split-apply-combine, as used by groupby?",
+    "options": [
+      "Sort the data, filter the data, plot the data",
+      "Split the data into groups, apply a function to each group, combine the results into one table",
+      "Read the data, clean the data, save the data",
+      "Merge two tables, rename columns, drop duplicates"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "Where does pd.get_dummies(pd.Series(['Apple','Orange','Lemon','Orange'])) put True in row 1 (the first Orange)?",
+    "options": [
+      "In all three columns",
+      "Only in the Orange column",
+      "In the Apple column",
+      "In no column"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "Which error usually means that you misspelled a column name or the column does not exist?",
+    "options": [
+      "KeyError",
+      "IndentationError",
+      "ZeroDivisionError",
+      "ModuleNotFoundError"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "Which error appears when you write df.man() instead of df.mean()?",
+    "options": [
+      "KeyError: 'man'",
+      "AttributeError: 'DataFrame' object has no attribute 'man'",
+      "ValueError: could not convert string to float",
+      "IndexError: list index out of range"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "Which function stacks two tables on top of each other instead of matching rows on a key?",
+    "options": [
+      "pd.merge()",
+      "df.groupby()",
+      "pd.concat()",
+      "df.pivot()"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "For Marks = [78, 65, 88, 40, 95, 70, 30, 92, 68, 78], what are the mean and the median?",
+    "options": [
+      "74.0 and 70.4",
+      "70.4 and 78.0",
+      "70.4 and 74.0",
+      "72.0 and 74.0"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "For Marks = [78, 65, 88, 40, 95, 70, 30, 92, 68, 78], what is the mode?",
+    "options": [
+      "70",
+      "30",
+      "95",
+      "78"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "For Marks = [78, 65, 88, 40, 95, 70, 30, 92, 68, 78], the mean (70.4) is lower than the median (74.0). What does this suggest about the shape of the distribution?",
+    "options": [
+      "It is right-skewed, because the high score of 95 pulls the mean up",
+      "It is perfectly symmetric",
+      "It is left-skewed, because the low score of 30 pulls the mean down",
+      "The shape cannot be related to the mean and median at all"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "For a left-skewed (negatively skewed) distribution, which ordering of the measures of centre is correct?",
+    "options": [
+      "Mean > Median > Mode",
+      "Mean = Median = Mode",
+      "Mode < Mean < Median",
+      "Mean < Median < Mode"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "In a right-skewed distribution such as income, which measure is pulled furthest toward the long tail?",
+    "options": [
+      "The median",
+      "The mode",
+      "The mean",
+      "They are all pulled equally"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "Why is the median often preferred to the mean for a skewed variable with outliers?",
+    "options": [
+      "The median always equals the mode",
+      "The median is resistant to extreme values, while the mean is pulled toward them",
+      "The median is easier to compute for categorical data",
+      "The mean cannot be calculated when there are outliers"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "Monthly_Allowance = [3000, 2500, 3500, 2000, 4000, 2800, 2200, 3800, 2600, 25000]. Which statement about its mean and median is true?",
+    "options": [
+      "The mean and the median are both close to 2900",
+      "The mean (2900) is far above the median (5140)",
+      "The mean is exactly equal to the median",
+      "The mean (5140) is far above the median (2900) because of the 25000 outlier"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "What is the difference between the sample variance (ddof=1) and the population variance (ddof=0)?",
+    "options": [
+      "The sample version divides by n - 1, and the population version divides by n",
+      "The sample version divides by n and the population version divides by n - 1",
+      "The sample version is always the square root of the population version",
+      "They never differ"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "What does skewness measure, and what does kurtosis measure?",
+    "options": [
+      "Skewness measures the spread, and kurtosis measures the centre",
+      "Skewness measures the number of outliers, and kurtosis measures the number of ties",
+      "Skewness measures correlation, and kurtosis measures covariance",
+      "Skewness measures the direction of asymmetry, and kurtosis measures peakedness or tail weight"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "For Marks = [78, 65, 88, 40, 95, 70, 30, 92, 68, 78], pandas gives Q1 = 65.75 and Q3 = 85.5. What are the 1.5 x IQR fences?",
+    "options": [
+      "Lower fence 40 and upper fence 95",
+      "Lower fence 19.75 and upper fence 105.25",
+      "Lower fence 46.0 and upper fence 105.25",
+      "Lower fence 36.125 and upper fence 115.125"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "Using the fences 36.125 and 115.125 for Marks, which student in the Lab 4 data is an outlier?",
+    "options": [
+      "Priya, who scored 30",
+      "Zara, who scored 95",
+      "Dev, who scored 92",
+      "No student is an outlier"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "In the standard 1.5 x IQR rule, the lower fence is calculated as:",
+    "options": [
+      "Q1 + 1.5 x IQR",
+      "Q3 - 1.5 x IQR",
+      "mean - 1.5 x standard deviation",
+      "Q1 - 1.5 x IQR"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "Attendance_Pct ranges from 45 to 99. What is the Min-Max scaled value of 78?",
+    "options": [
+      "0.333",
+      "0.611",
+      "0.78",
+      "0.867"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "What does standardisation (z-score) do to a column?",
+    "options": [
+      "It rescales the column to lie between 0 and 1",
+      "It subtracts the mean and divides by the standard deviation, so the column has mean 0 and standard deviation 1",
+      "It takes the natural logarithm of every value",
+      "It sorts the values from smallest to largest"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "A z-score of -1.5 for a student's marks means that:",
+    "options": [
+      "The marks are 1.5 marks below the mean",
+      "The marks are 1.5 standard deviations below the mean",
+      "The marks are 1.5% of the maximum",
+      "The marks are 1.5 times the mean"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "When is a log transform (np.log) a good choice?",
+    "options": [
+      "For columns that contain zero or negative values",
+      "For positive, right-skewed values such as income or allowance, to pull in the long tail",
+      "For categorical columns",
+      "For columns that are already symmetric and have no outliers"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "How do pd.cut() and pd.qcut() differ?",
+    "options": [
+      "pd.cut() makes bins with equal numbers of records, while pd.qcut() makes bins of equal width",
+      "Both always make equal-width bins",
+      "Both make randomly sized bins",
+      "pd.cut() makes bins of equal width, while pd.qcut() makes bins with an equal number of records"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "How many students fall in each bin if the 10 Study_Hours values are split with pd.qcut(q=2)?",
+    "options": [
+      "5 in each bin",
+      "3 in one bin and 7 in the other",
+      "10 in one bin and 0 in the other",
+      "It depends on the random seed"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "How do covariance and correlation differ?",
+    "options": [
+      "Covariance lies between -1 and +1, and correlation depends on the units",
+      "Covariance shows the direction of a relationship but depends on the units, while correlation is unit-free and lies between -1 and +1",
+      "They are the same number",
+      "Covariance measures strength and correlation measures only direction"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "Study_Hours and Marks in Lab 4 have a Pearson correlation of about 0.96. What does this mean?",
+    "options": [
+      "A very strong positive linear relationship",
+      "A very strong negative relationship",
+      "Almost no linear relationship",
+      "Studying 1 more hour always raises marks by exactly 0.96"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "A strong correlation between two variables shows that:",
+    "options": [
+      "One variable causes the other",
+      "Both variables are normally distributed",
+      "They move together, but it does not prove that one causes the other",
+      "The relationship must be non-linear"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "Which statement about the Pearson correlation coefficient r is correct?",
+    "options": [
+      "r can be any positive number",
+      "r measures strength of any relationship, including curves, equally well",
+      "r always lies between -1 and +1 and measures only the strength of a linear relationship",
+      "r = 0 always means that the variables are independent"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "Which chart is best for showing the shape of the distribution of one numeric variable, such as daily screen time?",
+    "options": [
+      "Pie chart",
+      "Line chart",
+      "Histogram",
+      "Bar chart of the category counts"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "Which chart is best for the relationship between two numeric variables such as Daily_Footfall and Rating?",
+    "options": [
+      "Pie chart",
+      "Histogram",
+      "Scatter plot",
+      "Bar chart"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "Which chart is best for one stall's footfall recorded every hour from 9 AM to 9 PM?",
+    "options": [
+      "Pie chart",
+      "Scatter plot of two unrelated columns",
+      "Line chart",
+      "Histogram of the stall names"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "Which chart best compares how many stalls fall into each Cuisine category?",
+    "options": [
+      "Line chart",
+      "Histogram",
+      "Bar chart",
+      "Scatter plot"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "Which chart best compares the median and spread of marks between hostel and day-scholar students and also shows unusual scores?",
+    "options": [
+      "Pie chart",
+      "Side-by-side box plots",
+      "Line chart",
+      "A single histogram of all marks combined"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "When is a pie chart appropriate?",
+    "options": [
+      "For a few categories (about 5 or fewer) that add up to 100% and clearly differ in size",
+      "For comparing many similar-sized categories",
+      "For showing change over time",
+      "For showing the relationship between two numeric variables"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "Which chart gives a compact, colour-coded overview of the correlation between every pair of five numeric columns?",
+    "options": [
+      "Heatmap of the correlation matrix",
+      "Pie chart",
+      "Line chart",
+      "Histogram"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "Why should a correlation heatmap use a diverging colour map such as coolwarm with vmin = -1 and vmax = 1?",
+    "options": [
+      "So that the heatmap prints faster",
+      "So that colour means the same thing in every plot, with one hue for positive and another for negative correlation",
+      "Because correlations cannot be shown in grey",
+      "So that the diagonal cells disappear"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "What does a seaborn pair plot (sns.pairplot) show, and what does the hue argument add?",
+    "options": [
+      "One histogram of all variables combined, and hue changes the bin width",
+      "A scatter plot for every pair of variables with each variable's distribution on the diagonal, and hue colours the points by a category",
+      "A table of correlations, and hue sorts the rows",
+      "A single scatter plot, and hue changes the marker size"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "A histogram of Screen_Time has a long tail to the right and a skewness of about 1.58. What does this tell you?",
+    "options": [
+      "The distribution is right-skewed, so a few students have very high screen time and the mean is above the median",
+      "The distribution is left-skewed, so the mean is below the median",
+      "The distribution is symmetric",
+      "The variable has no outliers"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "A scatter plot of Study_Hours against Marks slopes upward from lower left to upper right with the points close to a line. What does this show?",
+    "options": [
+      "A negative correlation",
+      "A strong positive association (r close to +1), but not proof of causation",
+      "No relationship",
+      "Proof that more study causes higher marks"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "In a box plot, a few points lie beyond the upper whisker. What does that indicate?",
+    "options": [
+      "They are the mean values of the groups",
+      "They are missing values",
+      "They are outliers, more than 1.5 x IQR above Q3",
+      "They are the minimum values"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "A correlation heatmap shows 0.84 between Study_Hours and Marks and -0.19 between Sleep_Hours and Marks. Which reading is best?",
+    "options": [
+      "Study hours have a strong positive relationship with marks, and sleep a weak negative one",
+      "Sleep is the strongest predictor of marks",
+      "Both relationships are strong and positive",
+      "Both relationships are weak, so neither variable matters at all"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "In the line chart of the class-average weekly study hours and screen time over 10 weeks, why is a line chart the right choice?",
+    "options": [
+      "Because the weeks are unordered categories",
+      "Because line charts show the distribution of one variable",
+      "The x-axis (weeks) is ordered, so joining the points shows the trend over time",
+      "Because line charts can only have one line"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "Which of the four pre-attentive visual channels (colour, form, spatial position, motion) lets a viewer judge a numeric value most accurately at a glance?",
+    "options": [
+      "Colour (hue)",
+      "Motion",
+      "Form (size or shape)",
+      "Spatial position"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "A bar chart has category labels so long that they overlap on the x-axis. What is the best fix?",
+    "options": [
+      "Rotate the tick labels (for example rotation=45) or switch to a horizontal bar chart",
+      "Delete some of the categories",
+      "Shrink the font until the labels are barely legible",
+      "Remove the axis labels entirely"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "Which statement about bar charts is correct?",
+    "options": [
+      "The y-axis should start at 0, because a truncated axis exaggerates differences",
+      "A truncated y-axis makes small differences easier to see honestly",
+      "The bars must always be drawn in different colours",
+      "Bar charts should never have axis labels"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "What is Tufte's Lie Factor?",
+    "options": [
+      "The number of colours used divided by the number of categories",
+      "The effect size shown in the graphic divided by the effect size in the data",
+      "The ink used for data divided by the total ink",
+      "The percentage of missing values in the data"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "South Indian stalls have a mean rating of 4.40 and North Indian stalls 4.03. A bar chart with a y-axis starting at 3.8 is used. What is the Lie Factor (shown effect divided by true effect)?",
+    "options": [
+      "About 1.0",
+      "About 17.5",
+      "About 9.2",
+      "About 160.9"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "What is the data-ink ratio, and what should a good chart aim for?",
+    "options": [
+      "The ink used to show data divided by the total ink on the graphic, and it should be as close to 1 as practical",
+      "The number of data points divided by the number of axes, and it should be as large as possible",
+      "The ink used for the title divided by the ink used for the legend, and it should be 0",
+      "The number of colours divided by the number of bars, and it should equal 1"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "Which change improves the data-ink ratio of a cluttered bar chart?",
+    "options": [
+      "Add a 3-D effect to the bars",
+      "Remove heavy gridlines, background fill and the redundant legend, and label the bars directly with their values",
+      "Add more gridlines so that values are easier to read",
+      "Use a different colour for every bar and add a legend"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "What makes a story chart better than a plain chart?",
+    "options": [
+      "A longer title that names only the plot type",
+      "More colours and decorations",
+      "Removing the axis labels to reduce clutter",
+      "A headline title that states the insight and an annotation that points to the evidence"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "In the Context, Insight, Action pattern for communicating results, what belongs in the Insight sentence?",
+    "options": [
+      "Who or what the data is about",
+      "A concrete recommendation for the reader",
+      "What the data showed, with at least one number",
+      "A list of the Python libraries that were used"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "Picking every 200th row of a list of students after a starting row is called:",
+    "options": [
+      "Systematic sampling",
+      "Stratified sampling",
+      "Simple random sampling",
+      "Cluster sampling"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "Splitting the population into year groups and sampling 0.5% of each group is called:",
+    "options": [
+      "Systematic sampling",
+      "Simple random sampling",
+      "Convenience sampling",
+      "Stratified sampling"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "A survey on study hours is posted on a class group, and students who study more are more likely to reply. Which kind of bias is this, and will a bigger sample fix it?",
+    "options": [
+      "Voluntary-response bias, and a bigger sample drawn the same way will not fix it",
+      "Undercoverage, and a bigger sample will fix it",
+      "Random sampling error, and a bigger sample will fix it",
+      "Measurement bias, and a bigger sample will fix it"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "What does the Central Limit Theorem say?",
+    "options": [
+      "The population itself becomes normal when the sample is large",
+      "The sample mean always equals the population mean",
+      "The standard deviation of the data shrinks as n grows",
+      "For large enough n, the sample mean is approximately normal with mean mu and standard error sigma / sqrt(n), even if the population is skewed"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "What is the standard error of the mean for a sample with s = 12 and n = 36?",
+    "options": [
+      "12.0",
+      "0.33",
+      "2.0",
+      "6.0"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "If the sample size is multiplied by 4, what happens to the standard error of the mean?",
+    "options": [
+      "It is quartered",
+      "It is halved",
+      "It is unchanged",
+      "It is doubled"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "What is the difference between the standard deviation of the data and the standard error?",
+    "options": [
+      "They are the same quantity",
+      "The standard deviation measures spread of individual values, and the standard error measures how much a statistic such as the mean varies from sample to sample",
+      "The standard error measures the spread of individual values and the standard deviation measures the spread of sample means",
+      "The standard error is always larger than the standard deviation"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "Which interpretation of a 95% confidence interval is correct?",
+    "options": [
+      "If we repeated the sampling many times, about 95% of the intervals built this way would contain the true mean",
+      "There is a 95% probability that the true mean lies inside the interval we computed",
+      "95% of the individual students have values inside the interval",
+      "The sample mean has a 95% chance of equalling the true mean"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "Holding the data fixed, what happens to a confidence interval when the confidence level is raised from 95% to 99%?",
+    "options": [
+      "It becomes narrower",
+      "It stays exactly the same",
+      "It becomes wider",
+      "It shifts to the right"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "Why does the 95% interval for a mean use t* from the t distribution (stats.t.ppf(0.975, n - 1)) and not 1.96 when sigma is unknown?",
+    "options": [
+      "Because the t distribution is narrower than the normal",
+      "Because 1.96 only works for proportions",
+      "The sample standard deviation s is only an estimate of sigma, which adds uncertainty, especially for small n",
+      "Because the sample mean is not normal"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "A sample of n = 100 has s = 5. What sample size gives a 95% margin of error of at most 0.5, using n = (z* s / E)^2 with z* = 1.96 and the same s?",
+    "options": [
+      "384",
+      "196",
+      "385",
+      "98"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "A health centre claims students sleep at least 7 hours a night, and you suspect they sleep less. Which hypotheses should you test?",
+    "options": [
+      "H0: mu < 7 and H1: mu = 7",
+      "H0: mu = 7 and H1: mu is not equal to 7",
+      "H0: mu = 7 and H1: mu < 7",
+      "H0: mu > 7 and H1: mu <= 7"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "What is a p-value?",
+    "options": [
+      "The probability of a result at least as extreme as the one observed, if H0 were true",
+      "The probability that H0 is true",
+      "The probability that the result occurred by chance alone",
+      "The probability that H1 is true"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "The significance level alpha = 0.05 is best described as:",
+    "options": [
+      "The probability of wrongly rejecting a true null hypothesis (a Type I error)",
+      "The probability that the null hypothesis is true",
+      "The probability of missing a real effect",
+      "The power of the test"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "In comparing the mean exam scores of hostel students and day scholars, what is a Type I error?",
+    "options": [
+      "Concluding the groups differ when in truth their means are equal",
+      "Concluding there is no difference when the true means differ",
+      "Failing to collect a large enough sample",
+      "Concluding the groups are different when the true means differ by a large amount"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "What is the power of a test?",
+    "options": [
+      "The probability of rejecting a true null hypothesis",
+      "The probability of correctly rejecting a false null hypothesis, equal to 1 minus beta",
+      "The probability that the null hypothesis is true",
+      "The significance level alpha"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "Doubling the sample size (for example from 30 to 60) while keeping the true effect and alpha fixed generally does what to power?",
+    "options": [
+      "It decreases power",
+      "It leaves power unchanged",
+      "It makes alpha larger",
+      "It increases power, because the standard error is smaller"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "Which test compares the means of two independent groups without assuming equal variances?",
+    "options": [
+      "Paired t-test",
+      "Welch's t-test",
+      "Chi-square test of independence",
+      "One-sample t-test"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "The same 25 students are scored before and after a training programme. Which test is appropriate for the change?",
+    "options": [
+      "Welch's t-test on the two columns",
+      "Chi-square goodness of fit",
+      "Two-proportion z-test",
+      "Paired t-test"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "Why would using an independent two-sample t-test on before-and-after scores of the same students be wrong?",
+    "options": [
+      "Because the sample is too small",
+      "It ignores that the scores are matched pairs, and the pairing removes between-student variation",
+      "Because the scores are not numeric",
+      "Because independent t-tests only work on proportions"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "What does Cohen's d measure?",
+    "options": [
+      "The probability that H0 is true",
+      "The correlation between two variables",
+      "The size of the difference between two means in units of the pooled standard deviation",
+      "The width of a confidence interval"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "A chi-square test of independence is run on a 3 x 3 contingency table. How many degrees of freedom does it have?",
+    "options": [
+      "9",
+      "6",
+      "4",
+      "3"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "A die is rolled 600 times. What is the expected count of each face if the die is fair, and what are the degrees of freedom of the goodness-of-fit test?",
+    "options": [
+      "100 for each face, with 5 degrees of freedom",
+      "100 for each face, with 6 degrees of freedom",
+      "600 for each face, with 5 degrees of freedom",
+      "6 for each face, with 5 degrees of freedom"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "A chi-square goodness-of-fit test on a die gives p > 0.05. Which conclusion is correct?",
+    "options": [
+      "The die is proven to be fair",
+      "H0 is rejected",
+      "We fail to reject H0; this does not prove that the die is fair",
+      "The die is definitely biased"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "For the chi-square test to be reliable, what is the usual rule about expected counts?",
+    "options": [
+      "Every expected count should be at least 5",
+      "Every observed count should be exactly equal",
+      "Every expected count should be below 5",
+      "The table should have exactly two rows"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "If study time is converted from hours to minutes, what happens to the covariance with the score and to the correlation?",
+    "options": [
+      "Both change",
+      "The covariance stays the same but the correlation changes",
+      "The covariance changes (it is multiplied by 60) but the correlation stays the same",
+      "Neither changes"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "Ice cream sales and drownings are strongly correlated across 60 summer days. Which variable is most likely the confounder?",
+    "options": [
+      "Temperature, because hot days increase both ice cream sales and swimming",
+      "Ice cream sales",
+      "Drownings",
+      "The number of days in the dataset"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "How is a partial correlation calculated, as done in the lab?",
+    "options": [
+      "Multiply the two correlations with the confounder",
+      "Regress each variable on the confounder, take the residuals and correlate the two sets of residuals",
+      "Subtract the confounder from the sample mean",
+      "Take the square root of the covariance"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "In an A/B test of two button designs, which test compares the conversion rates of A and B?",
+    "options": [
+      "Paired t-test",
+      "Chi-square goodness of fit",
+      "Two-proportion z-test",
+      "One-sample t-test"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "A team runs 20 independent tests at alpha = 0.05 and no effect is real. What is the probability of at least one false positive?",
+    "options": [
+      "About 0.64",
+      "About 0.05",
+      "About 0.95",
+      "About 0.36"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "What does the Bonferroni correction do when 20 tests are run at an overall level of 0.05?",
+    "options": [
+      "It uses 0.05 x 20 = 1 for each test",
+      "It removes the 5 smallest p-values",
+      "It doubles the sample size of every test",
+      "It uses 0.05 / 20 = 0.0025 for each test, controlling false alarms but lowering power"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "Only 10% of a team's ideas truly work, tests have power 0.80 and alpha = 0.05. What is P(the idea truly works | the test is significant)?",
+    "options": [
+      "About 0.80",
+      "About 0.95",
+      "About 0.10",
+      "About 0.64"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "Grouping customers into segments without any pre-existing labels is an example of:",
+    "options": [
+      "Unsupervised learning (clustering)",
+      "Supervised regression",
+      "Supervised classification",
+      "Hypothesis testing"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "Why do we keep a test set aside and never train the model on it?",
+    "options": [
+      "To make training faster",
+      "To see how the model performs on data it has never seen, which is what matters in real life",
+      "Because test students always have bad scores",
+      "Because scikit-learn requires it before fit() will run"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "With 60 students and train_test_split(test_size=0.25), how many students are in the test set?",
+    "options": [
+      "25",
+      "15",
+      "20",
+      "45"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "What is the purpose of random_state=42 in train_test_split?",
+    "options": [
+      "It makes the random split reproducible, so everyone gets the same split",
+      "It makes the model more accurate",
+      "It selects the 42 best rows for training",
+      "It sets the test size to 42%"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "For model = LinearRegression(), which call trains the model and which call produces predictions?",
+    "options": [
+      "model.predict(X_train, y_train) trains and model.fit(X_test) predicts",
+      "model.fit(X_train, y_train) trains and model.predict(X_test) predicts",
+      "model.score(X_test) trains and model.coef_ predicts",
+      "model.transform(X_train) trains and model.fit(X_test) predicts"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "In a simple linear regression of Exam_Score on Hours_Studied, what does the slope mean?",
+    "options": [
+      "The predicted score at zero hours",
+      "The average exam score",
+      "The number of extra marks the model predicts for each extra hour of study",
+      "The correlation between the two columns"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "In that same model, what does the intercept mean?",
+    "options": [
+      "The number of extra marks per extra hour",
+      "The error of the model",
+      "The number of students in the training set",
+      "The predicted exam score when study hours are zero"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "A model with slope 4 and intercept 30 predicts an exam score for a student who studies 6 hours. What is it?",
+    "options": [
+      "24",
+      "34",
+      "64",
+      "54"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "What is a residual in regression?",
+    "options": [
+      "The predicted value minus the actual value",
+      "The square root of the variance",
+      "The slope of the fitted line",
+      "The actual value minus the predicted value"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "The true scores are [3, 5, 7] and the predictions are [2, 5, 9]. What is the mean absolute error (MAE)?",
+    "options": [
+      "0.0",
+      "1.5",
+      "2.0",
+      "1.0"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "For true scores [3, 5, 7] and predictions [2, 5, 9], what is the RMSE, and why is it larger than the MAE?",
+    "options": [
+      "About 1.0; it is always equal to the MAE",
+      "About 1.29; it ignores the large misses",
+      "About 1.29; squaring makes big misses count extra",
+      "About 0.5; it is divided by the number of features"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "A model has an R-squared of 0.80 on the test students. What is the best reading?",
+    "options": [
+      "80% of its predictions are exactly correct",
+      "Its average error is 80 marks",
+      "It explains about 80% of the variation in the test students' exam scores",
+      "There is an 80% chance it will be right for the next student"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "What does an R-squared of 0 on the test set mean, and what does a negative value mean?",
+    "options": [
+      "0 means a perfect fit, and negative means an impossible value",
+      "0 means no better than always predicting the average, and negative means worse than that",
+      "0 means the slope is zero and negative means the slope is negative",
+      "0 means 0% of predictions are correct, and negative means an error occurred"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "In the actual-versus-predicted scatter plot with a dashed diagonal line, what do points on the line represent?",
+    "options": [
+      "Outliers that should be removed",
+      "Perfect predictions, and the farther a point is from the line the bigger the miss",
+      "The training students",
+      "The mean of the predictions"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "A good model's residual histogram should look like:",
+    "options": [
+      "Bunched around 0, without a strong pattern",
+      "A single tall bar far from 0",
+      "Perfectly flat across all values",
+      "Two separate peaks far from 0"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "Adding Attendance_Pct and Previous_Score to a model that used only Hours_Studied lowered the test errors. What does this show?",
+    "options": [
+      "More features always improve every model",
+      "Study hours were irrelevant to exam scores",
+      "Extra features that carry real information can improve predictions on unseen students",
+      "The test set was used for training"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "A model trained on study hours between 1 and 9 is asked to predict the score of a student who studies 15 hours. Why should we be careful?",
+    "options": [
+      "Linear regression cannot make predictions for whole numbers",
+      "This is extrapolation far outside the training data, so the straight-line trend may not hold",
+      "Models cannot predict anything above 9",
+      "The prediction is always exactly right because the line is straight"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "A model scores 99% on the training data but much lower on the test data. What is this called?",
+    "options": [
+      "Overfitting",
+      "Underfitting",
+      "Data cleaning",
+      "Standardisation"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "A model performs poorly on both the training data and the test data. What is the most likely problem?",
+    "options": [
+      "Underfitting, because the model is too simple to capture the pattern",
+      "Overfitting",
+      "Data leakage",
+      "Perfect fit"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "A bug-spotting question: scaler.fit_transform(X) is called on all of X, and then train_test_split is applied. What is wrong?",
+    "options": [
+      "Nothing is wrong, because scaling should always come before splitting",
+      "The model will refuse to train",
+      "Data leakage: the scaler used statistics from the test rows, so the split should come first and the scaler should be fitted on the training part only",
+      "The test set will be empty"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "Which is the correct order of steps in a machine learning pipeline?",
+    "options": [
+      "Train the model, split the data, scale the data, clean the data, evaluate",
+      "Clean the data, split into train and test, fit the scaler on the training part, train the model, evaluate on the test part",
+      "Scale all the data, evaluate, train the model, split the data",
+      "Evaluate on the test part, train the model, clean the data, split the data"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "When scaling the test data, which statistics should be used?",
+    "options": [
+      "The mean and standard deviation of the test data itself",
+      "The mean and standard deviation (or min and max) learned from the training data",
+      "The mean and standard deviation of the whole dataset",
+      "Statistics computed from the target column"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "After one-hot encoding on the training data, the test data contains a category that never appeared in training. What is a sensible way to handle this?",
+    "options": [
+      "Retrain the model on the test data",
+      "Delete the whole test set",
+      "Configure the encoder to ignore unseen categories (for example handle_unknown='ignore') so it encodes them as all zeros",
+      "Leave it, because every encoder crashes safely"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "A feature has the same value in every row (zero variance). What is the effect on a model and on z-score scaling?",
+    "options": [
+      "It is the most informative feature",
+      "It improves accuracy automatically",
+      "It has no effect, and z-scoring gives 1 for every row",
+      "It carries no information, and z-scoring divides by a standard deviation of 0"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "What is the purpose of cross-validation?",
+    "options": [
+      "To increase the size of the dataset",
+      "To remove outliers",
+      "To estimate model performance more reliably by training and testing on several different splits of the data",
+      "To choose which column is the target"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "Only 5% of transactions are fraudulent. A model that labels every transaction as legitimate has 95% accuracy. Why is accuracy misleading here?",
+    "options": [
+      "Because with imbalanced classes it can look high while the model catches no fraud at all",
+      "Because accuracy is always misleading",
+      "Because the model has overfitted",
+      "Because accuracy cannot be computed for two classes"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "A confusion matrix has TP = 40, FP = 10, FN = 20, TN = 30. What are the precision and recall?",
+    "options": [
+      "Precision 0.67 and recall 0.80",
+      "Precision 0.70 and recall 0.70",
+      "Precision 0.40 and recall 0.50",
+      "Precision 0.80 and recall about 0.67"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "Which metric is the most important when missing a real case is very costly, such as screening for a serious disease?",
+    "options": [
+      "Precision",
+      "Accuracy",
+      "RMSE",
+      "Recall"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "What does the F1 score combine?",
+    "options": [
+      "Accuracy and RMSE",
+      "Precision and recall, as their harmonic mean",
+      "Bias and variance",
+      "Training error and test error"
+    ],
+    "answer": "B"
+  },
+  {
+    "question": "Which metrics are used for a regression model?",
+    "options": [
+      "Precision, recall and F1",
+      "Confusion matrix and ROC-AUC",
+      "MAE, RMSE and R-squared",
+      "Accuracy and F1"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "What does logistic regression predict?",
+    "options": [
+      "The probability of a class, using a straight-line score passed through the sigmoid function",
+      "A continuous number with no limits",
+      "The cluster of each row without labels",
+      "The mean of every column"
+    ],
+    "answer": "A"
+  },
+  {
+    "question": "What is the sigmoid of a score of 0, and what happens for a large positive score?",
+    "options": [
+      "0, and it approaches 100",
+      "1, and it approaches 0",
+      "0.5, and it approaches 1",
+      "0.5, and it approaches 0"
+    ],
+    "answer": "C"
+  },
+  {
+    "question": "What are the odds when the probability of an event is 0.75?",
+    "options": [
+      "0.75",
+      "0.25",
+      "4",
+      "3"
+    ],
+    "answer": "D"
+  },
+  {
+    "question": "In logistic regression, log-odds = w x + b. For w = 0.8, b = -3 and x = 5, what is the predicted probability?",
+    "options": [
+      "About 0.73",
+      "About 0.50",
+      "About 0.88",
+      "About 0.27"
+    ],
+    "answer": "A"
+  }
+]

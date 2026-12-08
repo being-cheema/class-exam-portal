@@ -24,6 +24,43 @@ for (const sec of manifest.sections) {
   }
 }
 const archive = zipSync(files, { level: 6 });
+
+/** Embed instructor A–D keys so unlock grades without a loose CSV. */
+function loadAnswers() {
+  const candidates = [
+    process.env.ANSWERS_CSV,
+    path.join(root, "roster", "srijanee-cyber-answers.csv"),
+    "/Users/cheema/Downloads/Cyber_AB_Separated_Instructor_Mapping.csv",
+  ].filter(Boolean);
+  const hit = candidates.find((p) => fs.existsSync(p));
+  if (!hit) {
+    console.warn("No answer-key CSV found — sealed file will rely on roster/srijanee-cyber-answers.csv at unlock.");
+    return undefined;
+  }
+  const text = fs.readFileSync(hit, "utf8").replace(/^\uFEFF/, "");
+  const lines = text.split(/\r?\n/).filter((l) => l.trim());
+  const headers = lines[0].split(",");
+  const iStudent = headers.findIndex((h) => h.trim().toLowerCase() === "student");
+  const iSection = headers.findIndex((h) => h.trim().toLowerCase() === "section");
+  const iToken = headers.findIndex((h) => h.trim().toLowerCase() === "closure token");
+  const qIdx = Array.from({ length: 30 }, (_, i) =>
+    headers.findIndex((h) => h.trim() === `Q${String(i + 1).padStart(2, "0")}`),
+  );
+  const answers = {};
+  for (const line of lines.slice(1)) {
+    const cells = line.split(",");
+    const student = String(cells[iStudent] ?? "").trim().padStart(3, "0");
+    if (!student || student === "000") continue;
+    answers[student] = {
+      section: String(cells[iSection] ?? "").trim(),
+      token: iToken >= 0 ? String(cells[iToken] ?? "").trim() : "",
+      answers: qIdx.map((i) => String(cells[i] ?? "").trim().toUpperCase()),
+    };
+  }
+  console.log(`Embedded answer key for ${Object.keys(answers).length} cases from ${hit}`);
+  return answers;
+}
+
 const payload = {
   kind: "exam-packs/1",
   teacher: manifest.teacher,
@@ -35,6 +72,7 @@ const payload = {
     students: sec.students.map(({ roll, reg, name, caseId, zipName }) => ({ roll, reg, name, caseId, zipName })),
   })),
   archive: Buffer.from(archive).toString("base64"),
+  answers: loadAnswers(),
 };
 
 const pass = newPassphrase();

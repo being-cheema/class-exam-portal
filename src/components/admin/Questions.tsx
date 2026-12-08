@@ -12,13 +12,24 @@ const blank = (): Draft => ({ text: "", options: ["", "", "", ""], correct: -1, 
 
 export default function Questions({ test, notify, onChange }: { test: Test; notify: Notify; onChange?: () => void }) {
   const [rows, setRows] = useState<Question[]>([]);
+  const [personal, setPersonal] = useState(0);
   const [draft, setDraft] = useState<Draft | null>(null);
   const [importing, setImporting] = useState(false);
   const [q, setQ] = useState("");
   const [preview, setPreview] = useState<Question | null>(null);
 
   const base = `/api/admin/tests/${test.id}/questions`;
-  const load = useCallback(async () => { setRows(await api<Question[]>(base)); onChange?.(); }, [base, onChange]);
+  const load = useCallback(async () => {
+    const data = await api<{ questions: Question[]; personal: number } | Question[]>(base);
+    if (Array.isArray(data)) {
+      setRows(data);
+      setPersonal(0);
+    } else {
+      setRows(data.questions);
+      setPersonal(data.personal ?? 0);
+    }
+    onChange?.();
+  }, [base, onChange]);
   useEffect(() => { load(); }, [load]);
 
   const edit = (x: Question) =>
@@ -52,8 +63,10 @@ export default function Questions({ test, notify, onChange }: { test: Test; noti
           <span className="eyebrow">Question pool</span>
           <h1>{rows.length} question{rows.length === 1 ? "" : "s"}</h1>
           <p className="muted">
-            Each student gets {Math.min(per, rows.length || per)} random questions from this pool, with the options shuffled.
-            {rows.length > 0 && rows.length < per && ` The pool is smaller than ${per}, so everyone gets all ${rows.length} in a random order.`}
+            {personal > 0
+              ? `${personal} per-student case MCQs are loaded with Materials (one fixed paper each; options stay A–D so evidence paths work). Shared pool below is optional.`
+              : `Each student gets ${Math.min(per, rows.length || per)} random questions from this pool, with the options shuffled.`}
+            {personal === 0 && rows.length > 0 && rows.length < per && ` The pool is smaller than ${per}, so everyone gets all ${rows.length} in a random order.`}
           </p>
         </div>
         <div className="row gap-8">

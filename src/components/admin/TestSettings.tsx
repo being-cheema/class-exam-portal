@@ -70,7 +70,7 @@ export default function TestSettings({ test, notify, onSaved }: { test: Test; no
             Warnings apply to leaving full screen, switching tab, window or app, or minimising. Closing or reloading the page always submits immediately (the browser is leaving), and every event is logged.
           </span>
         </div>
-        <p className="small muted">Students see their score as soon as they submit.</p>
+        <p className="small muted">Students see their score as soon as they submit, and can review each question (their answer vs the correct one).</p>
       </section>
 
       {err && <p className="error">{err}</p>}

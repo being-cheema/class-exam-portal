@@ -26,7 +26,9 @@ async function handlePOST(req: Request) {
   const rows = await sql<Row[]>`
     select * from (
       select distinct on (t.id) t.id, t.title, c.name as course, c.code, t.count, t.duration_min, t.open, t.max_violations, t.instructions,
-             t.created_at, (select count(*)::int from questions q where q.test_id = t.id) as pool,
+             t.created_at,
+             (select count(*)::int from questions q
+              where q.test_id = t.id and (q.roll is null or q.roll = ${st.roll})) as pool,
              exists(select 1 from student_packs sp where sp.test_id = t.id and sp.roll = ${st.roll}) as has_pack,
              a.status, a.resume_allowed, a.score, a.total, a.submitted_at, a.reason
       from enrolments e

@@ -113,6 +113,12 @@ a { color: inherit; }
 .opt.on { border-color: var(--ink); background: var(--ink); color: var(--bg); }
 .opt.on .key { border-color: var(--bg); background: var(--bg); color: var(--ink); }
 .opt span:last-child { white-space: pre-wrap; padding-top: 2px; }
+.opt.review-opt { cursor: default; }
+.opt.review-opt:hover { border-color: var(--line-2); }
+.opt.review-ok { border-color: #1a7f4b; background: #eef8f2; }
+.opt.review-ok .key { border-color: #1a7f4b; color: #1a7f4b; }
+.opt.review-bad { border-color: #b42318; background: #fef3f2; }
+.opt.review-bad .key { border-color: #b42318; color: #b42318; }
 .doc-btn { align-self: flex-start; }
 
 /* ---------- Reader ---------- */

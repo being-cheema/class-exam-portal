@@ -129,6 +129,7 @@ const SCHEMA = [
   `create table if not exists questions (
      id serial primary key,
      test_id int not null references tests(id) on delete cascade,
+     roll text references students(roll) on delete cascade on update cascade,
      text text not null,
      options jsonb not null,
      correct int not null,
@@ -136,6 +137,7 @@ const SCHEMA = [
      doc_id int references media(id) on delete set null,
      created_at timestamptz not null default now())`,
   `create index if not exists questions_test on questions(test_id)`,
+  `create index if not exists questions_test_roll on questions(test_id, roll)`,
   `create table if not exists attempts (
      test_id int not null references tests(id) on delete cascade,
      roll text not null references students(roll) on delete cascade on update cascade,
@@ -198,6 +200,9 @@ export function db(): Promise<Sql> {
       const pg = new PGlite(path.join(dataDir(), "db"));
       await pg.waitReady;
       for (const stmt of SCHEMA) await pg.exec(stmt);
+      // Older installs created questions without per-student `roll` (shared pool only).
+      await pg.exec(`alter table questions add column if not exists roll text references students(roll) on delete cascade on update cascade`);
+      await pg.exec(`create index if not exists questions_test_roll on questions(test_id, roll)`);
       g.__pg = pg;
       // server.mjs calls this on Ctrl+C so the database closes cleanly.
       (globalThis as { __examShutdown?: () => Promise<void> }).__examShutdown = closeDb;

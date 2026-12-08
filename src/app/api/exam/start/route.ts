@@ -44,14 +44,24 @@ async function handlePOST(req: Request) {
     }
     // Same token: this page already started it (a repeated request). Hand the session back.
   } else {
-    const pool = await sql<{ id: number; n: number }[]>`select id, jsonb_array_length(options)::int as n from questions where test_id = ${test.id}`;
+    // Prefer this student's personal paper (case MCQs). Options stay in A–D order — paths chain between questions.
+    const personal = await sql<{ id: number; n: number }[]>`
+      select id, jsonb_array_length(options)::int as n from questions
+      where test_id = ${test.id} and roll = ${st.roll} order by id`;
+    const pool = personal.length
+      ? []
+      : await sql<{ id: number; n: number }[]>`
+          select id, jsonb_array_length(options)::int as n from questions
+          where test_id = ${test.id} and roll is null`;
     const [pack] = await sql`select 1 from student_packs where test_id = ${test.id} and roll = ${st.roll}`;
-    // Pack-only exams (questions / .sh files live inside each student's zip) are allowed when that roll has a pack.
-    if (pool.length === 0 && !pack) {
+    if (personal.length === 0 && pool.length === 0 && !pack) {
       return fail("No material pack was uploaded for your roll number yet. Ask the invigilator.", 409);
     }
-    const picked = pool.length ? shuffle(pool).slice(0, Math.min(test.count, pool.length)) : [];
-    const items: Item[] = picked.map((q) => ({ q: q.id, o: shuffle([...Array(q.n).keys()]) }));
+    const items: Item[] = personal.length
+      ? personal.map((q) => ({ q: q.id, o: [...Array(q.n).keys()] }))
+      : shuffle(pool)
+          .slice(0, Math.min(test.count, pool.length))
+          .map((q) => ({ q: q.id, o: shuffle([...Array(q.n).keys()]) }));
     const deadline = new Date(Date.now() + test.duration_min * 60_000);
     await sql`insert into attempts (test_id, roll, token, items, status, deadline, ip)
               values (${test.id}, ${st.roll}, ${token}, ${sql.json(items)}, 'in_progress', ${deadline}, ${gate.ip})

@@ -111,7 +111,8 @@ function TestView({ id, notify, test, setTest }: { id: number; notify: Notify; t
  */
 async function warmFiles(testId: number) {
   try {
-    const qs = await api<Question[]>(`/api/admin/tests/${testId}/questions`);
+    const data = await api<{ questions: Question[] } | Question[]>(`/api/admin/tests/${testId}/questions`);
+    const qs = Array.isArray(data) ? data : data.questions;
     const queue = [...new Set(qs.flatMap((q) => [q.image_key, q.doc_key]).filter((k): k is string => !!k))];
     const worker = async () => {
       for (let key = queue.shift(); key; key = queue.shift()) await fetch(`/api/file/${key}`).catch(() => {});

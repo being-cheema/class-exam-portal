@@ -44,6 +44,25 @@ type Paper = {
 
 type Done = { reason?: string; score?: number; total?: number };
 
+type ReviewQ = {
+  id: number;
+  text: string;
+  options: string[];
+  chosen: number | null;
+  correct: number;
+  ok: boolean;
+};
+type Review = {
+  roll: string;
+  name: string;
+  title: string;
+  course: string;
+  score: number | null;
+  total: number;
+  reason: string | null;
+  questions: ReviewQ[];
+};
+
 const KEYS = "ABCDEFGH";
 
 /** Every exam API call is safe to repeat, so network errors and server hiccups are retried before giving up. */
@@ -97,12 +116,13 @@ function Status({ t }: { t: TestInfo }) {
 }
 
 export default function ExamApp() {
-  const [phase, setPhase] = useState<"roll" | "tests" | "confirm" | "exam" | "done">("roll");
+  const [phase, setPhase] = useState<"roll" | "tests" | "confirm" | "exam" | "done" | "review">("roll");
   const [roll, setRoll] = useState("");
   const [me, setMe] = useState<Me | null>(null);
   const [test, setTest] = useState<TestInfo | null>(null);
   const [paper, setPaper] = useState<Paper | null>(null);
   const [done, setDone] = useState<Done | null>(null);
+  const [review, setReview] = useState<Review | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const rollInput = useRef<HTMLInputElement>(null);
@@ -177,7 +197,37 @@ export default function ExamApp() {
     setPhase("done");
   }, []);
 
+  async function openReview(forTest: TestInfo) {
+    if (!me) return;
+    setError("");
+    setBusy(true);
+    try {
+      const data = await api<Review>("/api/exam/review", {
+        method: "POST",
+        body: JSON.stringify({ roll: me.roll, testId: forTest.id }),
+      });
+      setReview(data);
+      setTest(forTest);
+      setPhase("review");
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
   if (phase === "exam" && paper) return <ExamRoom paper={paper} onDone={finish} />;
+  if (phase === "review" && review) {
+    return (
+      <ReviewPaper
+        review={review}
+        onBack={() => {
+          setReview(null);
+          setPhase(test ? "confirm" : "tests");
+        }}
+      />
+    );
+  }
 
   const courses = me ? [...new Set(me.tests.map((t) => t.course))] : [];
   const startable = test && (test.state === "new" || test.state === "resume");
@@ -255,7 +305,7 @@ export default function ExamApp() {
             </div>
 
             {test.state === "submitted" && (
-              <div className="card pad stack gap-8">
+              <div className="card pad stack gap-12">
                 {test.packOnly || test.total === 0 ? (
                   <>
                     <div className="eyebrow">Status</div>
@@ -265,6 +315,9 @@ export default function ExamApp() {
                   <>
                     <div className="eyebrow">Your score</div>
                     <div style={{ fontFamily: "var(--serif)", fontSize: 44 }}>{test.score} <span className="muted" style={{ fontSize: 22 }}>/ {test.total}</span></div>
+                    <button className="btn" style={{ alignSelf: "flex-start" }} disabled={busy} onClick={() => openReview(test)}>
+                      {busy ? "Loading…" : "Review answers"}
+                    </button>
                   </>
                 )}
                 {test.reason && test.reason !== "Submitted by student" && <p className="small muted">Ended: {test.reason}</p>}
@@ -333,15 +386,84 @@ export default function ExamApp() {
             <p className="muted">Your answers have been recorded.</p>
             {done?.reason && done.reason !== "Submitted by student" && <p className="note">Reason: {done.reason}</p>}
             {done?.score !== undefined && done.score !== null && (done.total ?? 0) > 0 && (
-              <div className="card pad">
+              <div className="card pad stack gap-12">
                 <div className="eyebrow">Score</div>
                 <div style={{ fontFamily: "var(--serif)", fontSize: 44 }}>{done.score} <span className="muted" style={{ fontSize: 22 }}>/ {done.total}</span></div>
+                {me && test && (done.total ?? 0) > 0 && (
+                  <button className="btn" style={{ alignSelf: "flex-start" }} disabled={busy} onClick={() => openReview(test)}>
+                    {busy ? "Loading…" : "Review answers"}
+                  </button>
+                )}
               </div>
             )}
             <button className="btn ghost" style={{ alignSelf: "flex-start" }}
               onClick={async () => { setTest(null); await refresh().catch(() => {}); setPhase("tests"); }}>Back to my tests</button>
           </div>
         )}
+      </div>
+    </main>
+  );
+}
+
+function ReviewPaper({ review, onBack }: { review: Review; onBack: () => void }) {
+  const wrong = review.questions.filter((q) => !q.ok).length;
+  return (
+    <main className="center-page" style={{ alignItems: "stretch" }}>
+      <div className="entry stack gap-24" style={{ maxWidth: 720, width: "100%", paddingBottom: 48 }}>
+        <div className="row between gap-16 wrap">
+          <div className="stack gap-4">
+            <p className="muted">{review.course}</p>
+            <h1 style={{ fontSize: 28 }}>{review.title}</h1>
+            <p className="small muted">{review.name} · {review.roll}</p>
+          </div>
+          <button className="btn ghost" onClick={onBack}>Back</button>
+        </div>
+        <div className="card pad row between wrap gap-16">
+          <div>
+            <div className="eyebrow">Score</div>
+            <div style={{ fontFamily: "var(--serif)", fontSize: 36 }}>
+              {review.score ?? 0} <span className="muted" style={{ fontSize: 18 }}>/ {review.total}</span>
+            </div>
+          </div>
+          <p className="muted" style={{ margin: 0 }}>
+            {wrong === 0 ? "All correct." : `${wrong} incorrect · green = right answer · your pick marked if wrong`}
+          </p>
+        </div>
+        <div className="stack gap-20">
+          {review.questions.map((q, i) => (
+            <article key={q.id} className="card pad stack gap-12">
+              <div className="row between gap-12">
+                <span className="eyebrow">Question {i + 1}</span>
+                <span className={`pill ${q.ok ? "solid" : ""}`}>{q.ok ? "Correct" : q.chosen === null ? "Unanswered" : "Incorrect"}</span>
+              </div>
+              <p className="qtext" style={{ fontSize: 18 }}>{q.text}</p>
+              <div className="stack gap-8">
+                {q.options.map((o, oi) => {
+                  const isCorrect = oi === q.correct;
+                  const isChosen = q.chosen === oi;
+                  const cls = [
+                    "opt",
+                    "review-opt",
+                    isCorrect ? "review-ok" : "",
+                    isChosen && !isCorrect ? "review-bad" : "",
+                  ].filter(Boolean).join(" ");
+                  return (
+                    <div key={oi} className={cls} role="presentation">
+                      <span className="key">{KEYS[oi]}</span>
+                      <span>
+                        {o}
+                        {isCorrect ? "  ✓" : ""}
+                        {isChosen && !isCorrect ? "  ← your answer" : ""}
+                        {isChosen && isCorrect ? "  ← your answer" : ""}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </article>
+          ))}
+        </div>
+        <button className="btn ghost" style={{ alignSelf: "flex-start" }} onClick={onBack}>Back</button>
       </div>
     </main>
   );
