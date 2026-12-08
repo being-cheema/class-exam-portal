@@ -179,7 +179,7 @@ export default function LabStatus({ notify }: { notify: Notify }) {
           <div className="stack gap-8">
             <h3>Unlock sealed class list / exam packs</h3>
             <p className="muted">
-              Class lists load students. <b>Exam packs</b> (e.g. Srijanee Cyber) unlock each student&apos;s case zip into the test Materials.
+              Unlock loads students — and for prepared exams, the test + question bank too (Avisha CS1737, Srijanee Cyber packs).
               Safe to run again. Use the passphrase when ma&apos;am sends it.
             </p>
           </div>
@@ -204,12 +204,15 @@ export default function LabStatus({ notify }: { notify: Notify }) {
                     teacher?: string;
                     title?: string;
                     packs?: number;
+                    questions?: number;
+                    count?: number;
                     courses?: { name: string; students: number }[] | string[];
                   }>("/api/admin/setup", {
                     method: "POST",
                     body: JSON.stringify({ rosterId, passphrase: pass }),
                   });
                   if (r.type === "packs") notify(`Loaded ${r.packs} packs · ${r.title}`);
+                  else if (r.type === "exam") notify(`Loaded ${r.title} · ${r.questions} questions (${r.count} each)`);
                   else notify(`Loaded ${r.teacher}`);
                   setPass("");
                   window.location.reload();

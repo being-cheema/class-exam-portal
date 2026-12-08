@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { ADMIN_COOKIE, isAdmin, passwordMatches, sign } from "@/lib/auth";
 import { changeAdminPassword, needsSetup, saveConfig } from "@/lib/config";
 import { db } from "@/lib/db";
+import { installExamBank } from "@/lib/examBank";
 import { installExamPacks, type ExamPacksPayload } from "@/lib/examPacks";
 import { fail, json } from "@/lib/http";
 import { listRosterFiles, readRosterFile, unseal, type RosterData } from "@/lib/roster";
@@ -43,6 +44,24 @@ async function handlePOST(req: Request) {
       try {
         const result = await installExamPacks(sql, data as unknown as ExamPacksPayload);
         return json({ ok: true, type: "packs", ...result });
+      } catch (e) {
+        return fail((e as Error).message, 500);
+      }
+    }
+
+    if (data.kind === "exam-bank/1" || (data as { exam?: unknown }).exam) {
+      try {
+        const payload =
+          data.kind === "exam-bank/1"
+            ? (data as unknown as { teacher: string; courses: RosterData["courses"]; exam: NonNullable<RosterData["exam"]> })
+            : (data as unknown as RosterData);
+        if (!payload.courses || !payload.exam) return fail("That file is not a class list or exam archive.");
+        const result = await installExamBank(sql, {
+          teacher: payload.teacher,
+          courses: payload.courses,
+          exam: payload.exam,
+        });
+        return json({ ok: true, type: "exam", ...result });
       } catch (e) {
         return fail((e as Error).message, 500);
       }

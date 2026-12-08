@@ -8,6 +8,15 @@ const maxmem = 256 * 1024 * 1024;
 export type RosterData = {
   teacher: string;
   courses: { name: string; code: string; students: { roll: string; name: string }[] }[];
+  /** Optional preloaded exam (title + MCQ bank). Unlock installs students and the test together. */
+  exam?: {
+    title: string;
+    count?: number;
+    duration_min?: number;
+    max_violations?: number;
+    instructions?: string;
+    questions: unknown[];
+  };
 };
 
 function key(passphrase: string, salt: Buffer, kdf: { N: number; r: number; p: number }) {

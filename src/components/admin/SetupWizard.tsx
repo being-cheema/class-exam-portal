@@ -45,11 +45,22 @@ export default function SetupWizard({ onDone }: { onDone: () => void }) {
     setErr("");
     setBusy(true);
     try {
-      const r = await api<{ teacher: string; courses: { name: string; students: number }[] }>("/api/admin/setup", {
+      const r = await api<{
+        type?: string;
+        teacher: string;
+        title?: string;
+        questions?: number;
+        courses: { name: string; students: number }[] | string[];
+      }>("/api/admin/setup", {
         method: "POST",
         body: JSON.stringify({ rosterId, passphrase: pass }),
       });
-      setNote(`Loaded ${r.teacher}: ${r.courses.map((c) => `${c.name} (${c.students})`).join(", ")}`);
+      if (r.type === "exam") {
+        setNote(`Loaded ${r.title} · ${r.questions} questions`);
+      } else {
+        const courses = (r.courses || []).map((c) => (typeof c === "string" ? c : `${c.name} (${c.students})`));
+        setNote(`Loaded ${r.teacher}: ${courses.join(", ")}`);
+      }
       setTimeout(onDone, 700);
     } catch (x) {
       setErr((x as Error).message);

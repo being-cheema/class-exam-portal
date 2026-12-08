@@ -29,7 +29,10 @@ live, like a hawk. A hawk with a gradebook.
   (or a zip-of-zips). That student alone gets an in-exam **Your files** browser. Leave the tab empty and the
   exam is unchanged — so one teacher can use packs and another can ignore them.
 - **Sealed exam packs.** Srijanee's Cyber cases ship as `roster/srijanee-cyber-packs.enc`. Unlock from
-  admin with the packs passphrase — it creates the test, enrols both sections, and loads each student's case.
+  admin with the packs passphrase — it creates the test, enrols both sections, loads each student's case
+  **and their graded portal MCQs**.
+- **Sealed exam banks.** Avisha's CS1737 list is `roster/avisha.enc` with the 200-question bank inside.
+  Unlock once — students, shared test, and question pool are ready (still closed until she opens it).
 - **Roll number sign-in.** That's it. No passwords for students to forget five minutes before the exam.
 - **Many courses, many tests, shared tests.** One test can be given to Section A and Section B at once, with
   one results table and a course column so you can tell the sections apart.
