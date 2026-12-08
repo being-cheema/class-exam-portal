@@ -116,7 +116,12 @@ export default function Results({ test, notify }: { test: Test; notify: Notify }
                     <div className="row gap-8" style={{ justifyContent: "flex-end" }}>
                       {r.status && !r.resume_allowed && (
                         <button className="btn ghost sm" title="Let the student continue with the same paper, answers and deadline"
-                          onClick={() => act(r.roll, "resume", `Allow ${r.name} to re-enter? They continue the same paper with their saved answers and original deadline.`)}>Allow re-entry</button>
+                          onClick={() => act(r.roll, "resume",
+                            r.status === "submitted"
+                              ? `Re-open ${r.name}'s submitted test? They continue the same paper with saved answers. The original deadline still applies. Their previous score is cleared until they submit again.`
+                              : `Allow ${r.name} to re-enter? They continue the same paper with their saved answers and original deadline.`)}>
+                          {r.status === "submitted" ? "Re-open attempt" : "Allow re-entry"}
+                        </button>
                       )}
                       {r.status === "in_progress" && (
                         <button className="btn ghost sm" onClick={() => act(r.roll, "submit", `Submit ${r.name}'s test now?`)}>Submit</button>

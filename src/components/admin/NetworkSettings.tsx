@@ -17,8 +17,12 @@ export default function NetworkSettings({ ip, notify }: { ip: string; notify: No
   const [err, setErr] = useState("");
 
   useEffect(() => {
-    api<{ allowedIps: string[] }>("/api/admin/settings").then((s) => { setIps(s.allowedIps.join("\n")); setLoaded(s.allowedIps.join("\n")); });
-    api<{ networks?: Net[] }>("/api/admin/session").then((s) => setNets(s.networks ?? []));
+    api<{ allowedIps: string[] }>("/api/admin/settings")
+      .then((s) => { setIps(s.allowedIps.join("\n")); setLoaded(s.allowedIps.join("\n")); })
+      .catch((e) => setErr((e as Error).message));
+    api<{ networks?: Net[] }>("/api/admin/session")
+      .then((s) => setNets(s.networks ?? []))
+      .catch(() => { /* session already gated by AdminShell */ });
   }, []);
 
   const list = ips.split(/[\n,]+/).map((x) => x.trim()).filter(Boolean);

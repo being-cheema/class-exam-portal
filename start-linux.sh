@@ -6,5 +6,11 @@ if ! command -v node >/dev/null 2>&1; then
   read -rp "Press Enter to close." _; exit 1
 fi
 if [ ! -f .env.local ] || [ ! -f .next/BUILD_ID ]; then npm run setup || { read -rp "Setup failed. Press Enter to close." _; exit 1; }; fi
+echo
+echo "  If students cannot connect, the lab firewall may be blocking port 3000."
+echo "  On Ubuntu:  sudo ufw allow 3000/tcp"
+echo
 npm start
+echo
+echo "  A backup was saved under data/backups when the server stopped."
 read -rp "The exam server has stopped. Press Enter to close." _

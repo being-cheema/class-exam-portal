@@ -18,5 +18,13 @@ if errorlevel 1 (
   exit /b 1
 )
 :start
+echo.
+echo  If Windows asks to allow Node.js through the firewall, click Allow.
+echo  Students need that, or they cannot reach this computer.
+echo  Missed the prompt? Search Start for "Allow an app through Windows Firewall"
+echo  and tick Node.js for Private and Public.
+echo.
 call npm start
+echo.
+echo  A backup of the exam data was saved under the data\backups folder when the server stopped.
 pause

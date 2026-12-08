@@ -185,11 +185,16 @@ Send it to the teacher privately. Not on the class WhatsApp group. I can't belie
 | Admin password | `.env.local` | Private to this computer. Never committed. |
 | Encrypted class lists | `roster/*.enc` | Safe to be public. That's the whole point. |
 
-- **Back up:** stop the server and copy the `data/` folder somewhere. Done. You're a sysadmin now. 🎉
+- **Back up (easy):** on the admin **Courses** page, press **Download backup**. Or **Save backup on this
+  computer**. A backup is also written under `data/backups/` automatically when you stop the server.
+- **Restore:** same page → **Restore from file…**, or pick a saved backup from the list. Instant. No terminal.
+- **Back up (old-school):** stop the server and copy the `data/` folder somewhere. Done. You're a sysadmin now. 🎉
 - **Start completely fresh:** stop the server and delete `data/`. (Export your results first. I'm serious.
   I've died less painfully than losing a semester of marks.)
-- **Change the admin password:** run `npm run setup` again and say yes when it asks.
+- **Change the admin password:** run `npm run setup` again and say yes when it asks. Or read the hint on the
+  admin sign-in page. Your courses stay.
 - **Get updates:** `git pull`, then `npm run setup` again. Your data stays where it is.
+- **Student address without squinting at the terminal:** it's also on the admin Courses page under **Exam day**.
 
 Each teacher runs her **own copy** on her **own lab computer**, with her own password and her own class
 list, so nobody sees anybody else's courses. Separate kingdoms. Peace in our time.

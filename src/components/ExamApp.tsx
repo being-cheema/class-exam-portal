@@ -265,11 +265,20 @@ export default function ExamApp() {
                   </div>
                   <hr className="hr" />
                   <ul className="rules">
-                    <li>The test runs in full screen. Pressing Esc or leaving full screen submits it.</li>
-                    <li>Switching tabs, opening another window or app, or minimising submits it.</li>
+                    {test.maxViolations > 0 ? (
+                      <>
+                        <li>The test runs in full screen. Leaving full screen, switching tabs or apps, or minimising counts as a warning.</li>
+                        <li>You get {test.maxViolations} warning{test.maxViolations > 1 ? "s" : ""} before the test submits automatically.</li>
+                      </>
+                    ) : (
+                      <>
+                        <li>The test runs in full screen. Pressing Esc or leaving full screen submits it.</li>
+                        <li>Switching tabs, opening another window or app, or minimising submits it.</li>
+                      </>
+                    )}
+                    <li>Closing or reloading this page submits the test immediately.</li>
                     <li>Copy, paste, right-click and keyboard shortcuts are disabled.</li>
                     <li>Answers save automatically. The test submits itself when time runs out.</li>
-                    {test.maxViolations > 0 && <li>You get {test.maxViolations} warning{test.maxViolations > 1 ? "s" : ""} before an automatic submit.</li>}
                   </ul>
                   {test.instructions && <p className="small" style={{ whiteSpace: "pre-wrap", color: "var(--ink-2)" }}>{test.instructions}</p>}
                 </div>
@@ -342,6 +351,13 @@ function ExamRoom({ paper, onDone }: { paper: Paper; onDone: (d: Done) => void }
       setSaveState("offline");
     }
   }, []);
+
+  // If a save failed (Wi-Fi blip), keep trying every few seconds with the latest answers until it lands.
+  useEffect(() => {
+    if (saveState !== "offline" || submitted.current) return;
+    const t = setInterval(() => { if (!submitted.current) void save(); }, 3000);
+    return () => clearInterval(t);
+  }, [saveState, save]);
 
   const submit = useCallback(async (reason: string) => {
     if (submitted.current) return;

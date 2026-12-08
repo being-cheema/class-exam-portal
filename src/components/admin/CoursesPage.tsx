@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import AdminShell from "./AdminShell";
+import LabStatus from "./LabStatus";
 import NetworkSettings from "./NetworkSettings";
 import { api, type Course, type Notify } from "./common";
 
@@ -17,7 +18,13 @@ function Courses({ notify, ip }: { notify: Notify; ip: string }) {
   const [err, setErr] = useState("");
   const [adding, setAdding] = useState(false);
 
-  const load = useCallback(async () => setRows(await api<Course[]>("/api/admin/courses")), []);
+  const load = useCallback(async () => {
+    try {
+      setRows(await api<Course[]>("/api/admin/courses"));
+    } catch (e) {
+      setErr((e as Error).message);
+    }
+  }, []);
   useEffect(() => { load(); }, [load]);
 
   async function create(e: React.FormEvent) {
@@ -85,6 +92,7 @@ function Courses({ notify, ip }: { notify: Notify; ip: string }) {
         {!rows && <p className="muted" style={{ padding: 32, textAlign: "center" }}>Loading…</p>}
       </section>
 
+      <LabStatus notify={notify} />
       <NetworkSettings ip={ip} notify={notify} />
     </>
   );

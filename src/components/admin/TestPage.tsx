@@ -49,7 +49,7 @@ function TestView({ id, notify, test, setTest }: { id: number; notify: Notify; t
     }
   }
 
-  // While a test is open, keep its files warm in the CDN near the college (this page is usually opened on campus).
+  // While a test is open, pull images/PDFs into the server's memory cache so the first wave of students is not cold.
   const isOpen = test?.open;
   useEffect(() => {
     if (isOpen) void warmFiles(id);

@@ -3,11 +3,29 @@ import { ADMIN_COOKIE, isAdmin, passwordMatches, sign } from "@/lib/auth";
 import { fail, json } from "@/lib/http";
 import { clientIp } from "@/lib/ip";
 import { serverNetworks } from "@/lib/lan";
+import { getSettings } from "@/lib/settings";
 import { route } from "@/lib/retry";
 
 async function handleGET() {
   const admin = await isAdmin();
-  return json({ admin, ip: clientIp(await headers()), ...(admin ? { networks: serverNetworks() } : {}) });
+  const ip = clientIp(await headers());
+  if (!admin) return json({ admin, ip });
+  const port = Number(process.env.PORT) || 3000;
+  const networks = serverNetworks();
+  const settings = await getSettings();
+  // Prefer a real lab interface (skip VPNs / VMs) so the address on the board is the one that works.
+  const preferred = networks.find((n) => !/vmnet|vbox|virtualbox|docker|veth|br-|utun|tailscale|zerotier|hyper-v|vethernet|wsl/i.test(n.name)) ?? networks[0];
+  const studentUrl = preferred ? `http://${preferred.address}:${port}` : `http://localhost:${port}`;
+  return json({
+    admin,
+    ip,
+    port,
+    networks,
+    studentUrl,
+    adminUrl: `http://localhost:${port}/admin`,
+    labLocked: (settings.allowedIps?.length ?? 0) > 0,
+    allowedIps: settings.allowedIps ?? [],
+  });
 }
 
 async function handlePOST(req: Request) {

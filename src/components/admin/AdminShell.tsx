@@ -17,15 +17,22 @@ export default function AdminShell({ crumbs, children }: { crumbs: Crumb[]; chil
     setTimeout(() => setToast(""), 2600);
   }, []);
 
+  const [bootErr, setBootErr] = useState("");
+
   useEffect(() => {
-    api<{ admin: boolean; ip: string }>("/api/admin/session").then((r) => {
-      setIp(r.ip);
-      setState(r.admin ? "in" : "login");
-    });
+    api<{ admin: boolean; ip: string }>("/api/admin/session")
+      .then((r) => {
+        setIp(r.ip);
+        setState(r.admin ? "in" : "login");
+      })
+      .catch((e) => {
+        setBootErr((e as Error).message || "Cannot reach the exam server.");
+        setState("login");
+      });
   }, []);
 
   if (state === "loading") return <main className="center-page"><p className="muted">Loading…</p></main>;
-  if (state === "login") return <Login onIn={() => setState("in")} />;
+  if (state === "login") return <Login onIn={() => setState("in")} bootErr={bootErr} />;
 
   return (
     <div className="admin">
@@ -51,9 +58,9 @@ export default function AdminShell({ crumbs, children }: { crumbs: Crumb[]; chil
   );
 }
 
-function Login({ onIn }: { onIn: () => void }) {
+function Login({ onIn, bootErr }: { onIn: () => void; bootErr?: string }) {
   const [pw, setPw] = useState("");
-  const [err, setErr] = useState("");
+  const [err, setErr] = useState(bootErr || "");
   const [busy, setBusy] = useState(false);
   return (
     <main className="center-page">
@@ -84,6 +91,7 @@ function Login({ onIn }: { onIn: () => void }) {
         </div>
         {err && <p className="error">{err}</p>}
         <button className="btn" style={{ height: 48, justifyContent: "center" }} disabled={busy || !pw}>{busy ? "Signing in…" : "Sign in"}</button>
+        <p className="small muted">Forgot the password? On this computer run <span className="mono">npm run setup</span> and choose a new one. Your courses and results stay.</p>
       </form>
     </main>
   );

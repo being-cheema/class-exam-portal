@@ -66,7 +66,9 @@ export default function TestSettings({ test, notify, onSaved }: { test: Test; no
             <option value={0}>None: submit on the first violation</option>
             {[1, 2, 3].map((n) => <option key={n} value={n}>{n} warning{n > 1 ? "s" : ""}, then submit</option>)}
           </select>
-          <span className="small muted" style={{ marginTop: 6 }}>Violations: leaving full screen, switching tab, window or app, minimising, or closing or reloading the page. Every violation is logged.</span>
+          <span className="small muted" style={{ marginTop: 6 }}>
+            Warnings apply to leaving full screen, switching tab, window or app, or minimising. Closing or reloading the page always submits immediately (the browser is leaving), and every event is logged.
+          </span>
         </div>
         <p className="small muted">Students see their score as soon as they submit.</p>
       </section>

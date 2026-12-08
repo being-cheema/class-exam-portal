@@ -195,12 +195,98 @@ export async function pruneMedia(sql: Sql) {
             and m.created_at < now() - interval '1 hour'`;
 }
 
+/** Folder for automatic and manual database backups (`data/backups`). */
+export function backupsDir() {
+  return path.join(dataDir(), "backups");
+}
+
+/**
+ * Writes a compressed snapshot of the live database. Safe while the exam is running.
+ * Keeps the newest 12 files so a teacher's hard disk does not fill with old copies.
+ */
+export async function writeBackup(label = "auto"): Promise<{ file: string; bytes: number }> {
+  await db();
+  const pg = g.__pg!;
+  const dir = backupsDir();
+  fs.mkdirSync(dir, { recursive: true });
+  const blob = await pg.dumpDataDir("gzip", true);
+  const buf = Buffer.from(await blob.arrayBuffer());
+  const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+  const file = `${label}-${stamp}.tar.gz`;
+  fs.writeFileSync(path.join(dir, file), buf);
+  const kept = fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith(".tar.gz"))
+    .map((f) => ({ f, t: fs.statSync(path.join(dir, f)).mtimeMs }))
+    .sort((a, b) => b.t - a.t);
+  for (const old of kept.slice(12)) fs.unlinkSync(path.join(dir, old.f));
+  return { file, bytes: buf.length };
+}
+
+/** Returns a fresh gzip dump for download (also keeps a copy under data/backups). */
+export async function dumpBackup(): Promise<{ buffer: Buffer; file: string }> {
+  const { file } = await writeBackup("manual");
+  const buffer = fs.readFileSync(path.join(backupsDir(), file));
+  return { buffer, file };
+}
+
+/**
+ * Replaces the live database with a previously saved dump. Closes every connection first.
+ * Used by the admin "Restore" button; the server keeps running afterwards.
+ * A copy of the previous database is kept as `data/db-before-restore` if anything goes wrong.
+ */
+export async function restoreBackup(source: Buffer | string): Promise<void> {
+  // Snapshot first while the DB is still open, so restore never leaves the teacher empty-handed.
+  try { await writeBackup("pre-restore"); } catch { /* empty brand-new installs have nothing to snapshot */ }
+  await closeDb(false);
+  const dir = path.join(dataDir(), "db");
+  const prev = path.join(dataDir(), "db-before-restore");
+  fs.rmSync(prev, { recursive: true, force: true });
+  if (fs.existsSync(dir)) fs.renameSync(dir, prev);
+  const bytes = typeof source === "string" ? fs.readFileSync(source) : source;
+  const blob = new Blob([new Uint8Array(bytes)]);
+  try {
+    const pg = new PGlite(dir, { loadDataDir: blob });
+    await pg.waitReady;
+    for (const stmt of SCHEMA) await pg.exec(stmt);
+    g.__pg = pg;
+    g.__ready = Promise.resolve(makeSql(pg, pg));
+    (globalThis as { __examShutdown?: () => Promise<void> }).__examShutdown = closeDb;
+  } catch (e) {
+    fs.rmSync(dir, { recursive: true, force: true });
+    if (fs.existsSync(prev)) fs.renameSync(prev, dir);
+    g.__ready = undefined;
+    await db(); // reopen whatever we rolled back to
+    throw e;
+  }
+}
+
 /** Closes the database cleanly (scripts, and server shutdown so no write is cut off). */
-export async function closeDb() {
+export async function closeDb(backup = true) {
   const pg = g.__pg;
   g.__pg = undefined;
   g.__ready = undefined;
-  if (pg) await pg.close();
+  if (pg) {
+    if (backup) {
+      try {
+        const dir = backupsDir();
+        fs.mkdirSync(dir, { recursive: true });
+        const blob = await pg.dumpDataDir("gzip", true);
+        const buf = Buffer.from(await blob.arrayBuffer());
+        const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+        fs.writeFileSync(path.join(dir, `shutdown-${stamp}.tar.gz`), buf);
+        const kept = fs
+          .readdirSync(dir)
+          .filter((f) => f.endsWith(".tar.gz"))
+          .map((f) => ({ f, t: fs.statSync(path.join(dir, f)).mtimeMs }))
+          .sort((a, b) => b.t - a.t);
+        for (const old of kept.slice(12)) fs.unlinkSync(path.join(dir, old.f));
+      } catch {
+        /* a failed shutdown backup must never block stopping the server */
+      }
+    }
+    await pg.close();
+  }
 }
 
 /** A plain parameterised query ($1, $2…). Used only by the test hook endpoint. */

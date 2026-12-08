@@ -42,7 +42,9 @@ async function handlePOST(req: Request, { params }: Ctx) {
     await sql`delete from attempts where test_id = ${testId} and roll = ${roll}`;
   } else if (action === "resume") {
     // Re-opens a submitted attempt too (e.g. accidental exit); the original deadline still applies.
-    const res = await sql`update attempts set resume_allowed = true, status = 'in_progress', submitted_at = null
+    // Clear the old score so the live Results table does not keep showing a finished mark while they rewrite.
+    const res = await sql`update attempts set resume_allowed = true, status = 'in_progress', submitted_at = null,
+                            score = null, total = null, reason = null
                           where test_id = ${testId} and roll = ${roll} and deadline > now()`;
     if (res.count === 0) return fail("Cannot allow re-entry: no attempt, or its time is already over.");
   } else if (action === "submit") {
