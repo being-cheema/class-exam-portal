@@ -14,13 +14,14 @@ async function handleGET(_req: Request, { params }: Ctx) {
   if (!t) return fail("Test not found.", 404);
   const [c] = await sql<{ name: string; code: string }[]>`select name, code from courses where id = ${t.course_id}`;
   const [{ questions }] = await sql`select count(*)::int as questions from questions where test_id = ${t.id}`;
+  const [{ packs }] = await sql`select count(*)::int as packs from student_packs where test_id = ${t.id}`;
   const [{ students }] = await sql`select count(distinct e.roll)::int as students from enrolments e
                                    join test_courses tc on tc.course_id = e.course_id where tc.test_id = ${t.id}`;
   const courses = await sql`select c.id, c.name, c.code, (c.id = ${t.course_id}) as home,
                               (select count(*)::int from enrolments e where e.course_id = c.id) as students
                             from test_courses tc join courses c on c.id = tc.course_id
                             where tc.test_id = ${t.id} order by (c.id = ${t.course_id}) desc, c.name`;
-  return json({ ...t, course: c?.name ?? "", code: c?.code ?? "", questions, students, courses });
+  return json({ ...t, course: c?.name ?? "", code: c?.code ?? "", questions, packs, students, courses });
 }
 
 const clamp = (v: unknown, lo: number, hi: number, dflt: number) => {
@@ -46,7 +47,8 @@ async function handlePUT(req: Request, { params }: Ctx) {
   };
   if (next.open && !t.open) {
     const [{ n }] = await sql`select count(*)::int as n from questions where test_id = ${t.id}`;
-    if (!n) return fail("Add questions before opening the test.");
+    const [{ packs }] = await sql`select count(*)::int as packs from student_packs where test_id = ${t.id}`;
+    if (!n && !packs) return fail("Add MCQ questions, or upload student material packs (Materials tab), before opening the test.");
   }
   await sql`update tests set ${sql(next, "title", "count", "duration_min", "open", "max_violations", "instructions")} where id = ${t.id}`;
   return json({ ...t, ...next });

@@ -14,7 +14,19 @@ export const MAX_FILES = 250;
 export const MAX_FILE_BYTES = 40 * 1024 * 1024;
 
 const SKIP = /(^|\/)(__MACOSX|\.DS_Store|Thumbs\.db)(\/|$)/i;
-const DANGEROUS_EXT = /\.(exe|bat|cmd|com|msi|scr|ps1|vbs|js|jse|wsf|jar|dll|so|dylib|sh|bash|zsh|app|dmg|pkg|apk|ipa)$/i;
+// Only block things that could harm the lab PC if saved/opened outside the reader.
+// .sh / .py / .js etc. are allowed — students only *read* them in the in-exam viewer (never executed).
+const DANGEROUS_EXT = /\.(exe|bat|cmd|com|msi|scr|vbs|jse|wsf|jar|dll|so|dylib|app|dmg|pkg|apk|ipa)$/i;
+
+const TEXT_EXTS = [
+  ".txt", ".md", ".csv", ".tsv", ".json", ".xml", ".html", ".htm", ".css",
+  ".py", ".java", ".c", ".cpp", ".cc", ".cxx", ".h", ".hpp", ".cs", ".js", ".ts", ".tsx", ".jsx", ".mjs", ".cjs",
+  ".sql", ".r", ".rb", ".go", ".rs", ".kt", ".swift", ".php", ".pl", ".pm", ".lua", ".m", ".scala",
+  ".sh", ".bash", ".zsh", ".fish", ".ps1", ".psm1",
+  ".yml", ".yaml", ".toml", ".ini", ".cfg", ".conf", ".env", ".log", ".out", ".err",
+  ".makefile", ".mk", ".cmake", ".gradle", ".properties", ".gitignore", ".dockerignore",
+  ".ipynb", ".tex", ".bib", ".rtf",
+];
 
 const MIME: Record<string, string> = {
   ".pdf": "application/pdf",
@@ -24,6 +36,7 @@ const MIME: Record<string, string> = {
   ".gif": "image/gif",
   ".webp": "image/webp",
   ".svg": "image/svg+xml",
+  ".bmp": "image/bmp",
   ".txt": "text/plain",
   ".md": "text/markdown",
   ".csv": "text/csv",
@@ -40,6 +53,8 @@ const MIME: Record<string, string> = {
   ".h": "text/x-c",
   ".hpp": "text/x-c",
   ".js": "text/javascript",
+  ".mjs": "text/javascript",
+  ".cjs": "text/javascript",
   ".ts": "text/typescript",
   ".tsx": "text/typescript",
   ".jsx": "text/javascript",
@@ -50,11 +65,22 @@ const MIME: Record<string, string> = {
   ".rs": "text/rust",
   ".kt": "text/x-kotlin",
   ".swift": "text/x-swift",
+  ".sh": "text/x-shellscript",
+  ".bash": "text/x-shellscript",
+  ".zsh": "text/x-shellscript",
+  ".fish": "text/x-shellscript",
+  ".ps1": "text/plain",
+  ".psm1": "text/plain",
   ".yml": "text/yaml",
   ".yaml": "text/yaml",
   ".toml": "application/toml",
   ".ini": "text/plain",
+  ".cfg": "text/plain",
+  ".conf": "text/plain",
+  ".env": "text/plain",
   ".log": "text/plain",
+  ".ipynb": "application/json",
+  ".tex": "text/x-tex",
   ".rtf": "application/rtf",
   ".doc": "application/msword",
   ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
@@ -65,14 +91,18 @@ const MIME: Record<string, string> = {
 };
 
 export function guessMime(filePath: string): string {
+  const base = path.posix.basename(filePath).toLowerCase();
+  if (base === "makefile" || base === "dockerfile" || base === "cmakelists.txt") return "text/plain";
   return MIME[path.extname(filePath).toLowerCase()] || "application/octet-stream";
 }
 
 export function isPreviewable(mime: string, filePath: string): boolean {
   if (mime.startsWith("image/") || mime === "application/pdf") return true;
   if (mime.startsWith("text/") || mime === "application/json" || mime === "application/xml" || mime === "application/sql" || mime === "application/toml") return true;
+  const base = path.posix.basename(filePath).toLowerCase();
+  if (base === "makefile" || base === "dockerfile" || base === "cmakelists.txt") return true;
   const ext = path.extname(filePath).toLowerCase();
-  return [".md", ".csv", ".tsv", ".json", ".xml", ".html", ".htm", ".css", ".py", ".java", ".c", ".cpp", ".h", ".hpp", ".js", ".ts", ".tsx", ".jsx", ".sql", ".r", ".rb", ".go", ".rs", ".yml", ".yaml", ".toml", ".ini", ".log", ".txt"].includes(ext);
+  return TEXT_EXTS.includes(ext);
 }
 
 export function packsRoot() {

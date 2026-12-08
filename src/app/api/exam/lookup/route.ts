@@ -6,7 +6,7 @@ import { route } from "@/lib/retry";
 
 type Row = {
   id: number; title: string; course: string; code: string; count: number; pool: number; duration_min: number;
-  open: boolean; max_violations: number; instructions: string;
+  open: boolean; max_violations: number; instructions: string; has_pack: boolean;
   status: string | null; resume_allowed: boolean | null; score: number | null; total: number | null;
   submitted_at: Date | null; reason: string | null;
 };
@@ -27,6 +27,7 @@ async function handlePOST(req: Request) {
     select * from (
       select distinct on (t.id) t.id, t.title, c.name as course, c.code, t.count, t.duration_min, t.open, t.max_violations, t.instructions,
              t.created_at, (select count(*)::int from questions q where q.test_id = t.id) as pool,
+             exists(select 1 from student_packs sp where sp.test_id = t.id and sp.roll = ${st.roll}) as has_pack,
              a.status, a.resume_allowed, a.score, a.total, a.submitted_at, a.reason
       from enrolments e
       join test_courses tc on tc.course_id = e.course_id
@@ -40,16 +41,19 @@ async function handlePOST(req: Request) {
     let state: "new" | "resume" | "locked" | "submitted" = "new";
     if (t.status === "submitted") state = "submitted";
     else if (t.status) state = t.resume_allowed ? "resume" : "locked";
+    const packOnly = t.pool === 0 && t.has_pack;
     return {
       id: t.id,
       title: t.title,
       course: t.course,
       code: t.code,
-      count: Math.min(t.count, t.pool),
+      count: packOnly ? 0 : Math.min(t.count, t.pool),
       durationMin: t.duration_min,
-      open: t.open && t.pool > 0,
+      open: t.open && (t.pool > 0 || t.has_pack),
       maxViolations: t.max_violations,
       instructions: t.instructions,
+      hasPack: !!t.has_pack,
+      packOnly,
       state,
       ...(state === "submitted" ? { score: t.score, total: t.total, submittedAt: t.submitted_at, reason: t.reason } : {}),
     };

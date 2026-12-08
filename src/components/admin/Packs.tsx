@@ -96,9 +96,10 @@ export default function Packs({ test, notify }: { test: Test; notify: Notify }) 
         <span className="eyebrow">Student materials</span>
         <h1>{packed} of {total} packs ready</h1>
         <p className="muted" style={{ maxWidth: 720 }}>
-          Optional. Upload a <b>unique .zip per student</b> (named like <span className="mono">21CS1042.zip</span>).
-          During the test that student gets an in-window file browser for their zip only — they can open PDFs, images and text files inside the exam.
-          If you upload nothing, the test looks exactly like a normal MCQ exam.
+          Upload a <b>unique .zip per student</b> (named like <span className="mono">21CS1042.zip</span>).
+          That student alone browses it inside the exam — <span className="mono">.sh</span> scripts, PDFs, images, code, text, folders, the lot.
+          You can put the <b>questions inside the zip</b> and skip the Questions tab; the test still opens once packs are uploaded.
+          Leave this empty for a normal MCQ-only exam.
         </p>
       </section>
 

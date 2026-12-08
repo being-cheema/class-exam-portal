@@ -91,6 +91,7 @@ a { color: inherit; }
 .exam { height: 100vh; display: grid; grid-template-rows: 60px 1fr; background: var(--bg); }
 .exam-top { display: flex; align-items: center; gap: 20px; padding: 0 24px; border-bottom: 1px solid var(--line); }
 .exam-body { display: grid; grid-template-columns: 280px 1fr; min-height: 0; }
+.exam-body:has(> .exam-main:only-child) { grid-template-columns: 1fr; }
 .exam-side { border-right: 1px solid var(--line); padding: 20px; overflow: auto; display: flex; flex-direction: column; gap: 18px; background: var(--paper); }
 .exam-main { overflow: auto; padding: 40px 56px 32px; display: flex; flex-direction: column; }
 .exam-q { max-width: 760px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; flex: 1; }

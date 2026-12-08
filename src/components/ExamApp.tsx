@@ -14,6 +14,8 @@ type TestInfo = {
   open: boolean;
   maxViolations: number;
   instructions: string;
+  hasPack?: boolean;
+  packOnly?: boolean;
   state: "new" | "resume" | "submitted" | "locked";
   score?: number;
   total?: number;
@@ -230,7 +232,11 @@ export default function ExamApp() {
                   <button key={t.id} className="test-row" onClick={() => { setTest(t); setError(""); setPhase("confirm"); }}>
                     <span className="grow stack gap-4" style={{ textAlign: "left" }}>
                       <span style={{ fontWeight: 500 }}>{t.title}</span>
-                      <span className="small muted">{t.count} questions · {t.durationMin} min</span>
+                      <span className="small muted">
+                        {t.packOnly ? "Your files" : `${t.count} questions`}
+                        {t.hasPack && !t.packOnly ? " · files" : ""}
+                        {" · "}{t.durationMin} min
+                      </span>
                     </span>
                     <Status t={t} />
                     <span aria-hidden className="muted">›</span>
@@ -250,8 +256,17 @@ export default function ExamApp() {
 
             {test.state === "submitted" && (
               <div className="card pad stack gap-8">
-                <div className="eyebrow">Your score</div>
-                <div style={{ fontFamily: "var(--serif)", fontSize: 44 }}>{test.score} <span className="muted" style={{ fontSize: 22 }}>/ {test.total}</span></div>
+                {test.packOnly || test.total === 0 ? (
+                  <>
+                    <div className="eyebrow">Status</div>
+                    <div style={{ fontFamily: "var(--serif)", fontSize: 32 }}>Submitted</div>
+                  </>
+                ) : (
+                  <>
+                    <div className="eyebrow">Your score</div>
+                    <div style={{ fontFamily: "var(--serif)", fontSize: 44 }}>{test.score} <span className="muted" style={{ fontSize: 22 }}>/ {test.total}</span></div>
+                  </>
+                )}
                 {test.reason && test.reason !== "Submitted by student" && <p className="small muted">Ended: {test.reason}</p>}
               </div>
             )}
@@ -262,11 +277,21 @@ export default function ExamApp() {
               <>
                 <div className="card pad stack gap-16">
                   <div className="row gap-24">
-                    <div><div className="eyebrow">Questions</div><div style={{ fontSize: 22, fontFamily: "var(--serif)" }}>{test.count}</div></div>
+                    {test.packOnly ? (
+                      <div><div className="eyebrow">Your files</div><div style={{ fontSize: 22, fontFamily: "var(--serif)" }}>In-exam browser</div></div>
+                    ) : (
+                      <div><div className="eyebrow">Questions</div><div style={{ fontSize: 22, fontFamily: "var(--serif)" }}>{test.count}</div></div>
+                    )}
                     <div><div className="eyebrow">Time</div><div style={{ fontSize: 22, fontFamily: "var(--serif)" }}>{test.durationMin} min</div></div>
                   </div>
                   <hr className="hr" />
                   <ul className="rules">
+                    {test.packOnly && (
+                      <li>Your questions and files are inside <b>Your files</b>. Open .sh, PDFs, images and text there — nothing downloads.</li>
+                    )}
+                    {test.hasPack && !test.packOnly && (
+                      <li>You also have a personal file pack. Use <b>Your files</b> during the exam to open it.</li>
+                    )}
                     {test.maxViolations > 0 ? (
                       <>
                         <li>The test runs in full screen. Leaving full screen, switching tabs or apps, or minimising counts as a warning.</li>
@@ -280,7 +305,8 @@ export default function ExamApp() {
                     )}
                     <li>Closing or reloading this page submits the test immediately.</li>
                     <li>Copy, paste, right-click and keyboard shortcuts are disabled.</li>
-                    <li>Answers save automatically. The test submits itself when time runs out.</li>
+                    {!test.packOnly && <li>Answers save automatically. The test submits itself when time runs out.</li>}
+                    {test.packOnly && <li>When you are done reading and working, press Submit. The test also submits when time runs out.</li>}
                   </ul>
                   {test.instructions && <p className="small" style={{ whiteSpace: "pre-wrap", color: "var(--ink-2)" }}>{test.instructions}</p>}
                 </div>
@@ -306,7 +332,7 @@ export default function ExamApp() {
             <h1>Submitted</h1>
             <p className="muted">Your answers have been recorded.</p>
             {done?.reason && done.reason !== "Submitted by student" && <p className="note">Reason: {done.reason}</p>}
-            {done?.score !== undefined && done.score !== null && (
+            {done?.score !== undefined && done.score !== null && (done.total ?? 0) > 0 && (
               <div className="card pad">
                 <div className="eyebrow">Score</div>
                 <div style={{ fontFamily: "var(--serif)", fontSize: 44 }}>{done.score} <span className="muted" style={{ fontSize: 22 }}>/ {done.total}</span></div>
@@ -328,8 +354,9 @@ function ExamRoom({ paper, onDone }: { paper: Paper; onDone: (d: Done) => void }
   const [answers, setAnswers] = useState<Record<string, number>>(paper.answers ?? {});
   const [flags, setFlags] = useState<Set<number>>(new Set());
   const [doc, setDoc] = useState<Doc | null>(null);
-  const [packOpen, setPackOpen] = useState(false);
+  const [packOpen, setPackOpen] = useState(!!paper.hasPack && qs.length === 0);
   const files = usePreloadedFiles(qs);
+  const packOnly = qs.length === 0 && !!paper.hasPack;
   const [confirm, setConfirm] = useState(false);
   const [warning, setWarning] = useState<string | null>(null);
   const [needFs, setNeedFs] = useState(!fsElement());
@@ -513,31 +540,43 @@ function ExamRoom({ paper, onDone }: { paper: Paper; onDone: (d: Done) => void }
       </header>
 
       <div className="exam-body">
-        <aside className="exam-side">
-          <div className="row between">
-            <span className="eyebrow">Questions</span>
-            <span className="small muted">{answered}/{qs.length} answered</span>
-          </div>
-          <div className="grid">
-            {qs.map((x, i) => (
-              <button key={x.id} className={`cell ${answers[x.id] !== undefined ? "ans" : ""} ${i === idx ? "cur" : ""} ${flags.has(x.id) ? "flag" : ""}`}
-                onClick={() => setIdx(i)} aria-label={`Question ${i + 1}`}>{i + 1}</button>
-            ))}
-          </div>
-          <div className="legend">
-            <span><i style={{ background: "var(--ink)", borderColor: "var(--ink)" }} />Answered</span>
-            <span><i />Not answered</span>
-            <span><i style={{ borderRadius: "50%", width: 8, height: 8, background: "var(--ink)", margin: "0 10px 0 2px" }} />Marked for review</span>
-          </div>
-          {paper.hasPack && (
-            <button className="btn ghost sm" style={{ justifyContent: "center" }} onClick={() => setPackOpen(true)}>
-              Open your files
-            </button>
-          )}
-        </aside>
+        {!packOnly && (
+          <aside className="exam-side">
+            <div className="row between">
+              <span className="eyebrow">Questions</span>
+              <span className="small muted">{answered}/{qs.length} answered</span>
+            </div>
+            <div className="grid">
+              {qs.map((x, i) => (
+                <button key={x.id} className={`cell ${answers[x.id] !== undefined ? "ans" : ""} ${i === idx ? "cur" : ""} ${flags.has(x.id) ? "flag" : ""}`}
+                  onClick={() => setIdx(i)} aria-label={`Question ${i + 1}`}>{i + 1}</button>
+              ))}
+            </div>
+            <div className="legend">
+              <span><i style={{ background: "var(--ink)", borderColor: "var(--ink)" }} />Answered</span>
+              <span><i />Not answered</span>
+              <span><i style={{ borderRadius: "50%", width: 8, height: 8, background: "var(--ink)", margin: "0 10px 0 2px" }} />Marked for review</span>
+            </div>
+            {paper.hasPack && (
+              <button className="btn ghost sm" style={{ justifyContent: "center" }} onClick={() => setPackOpen(true)}>
+                Open your files
+              </button>
+            )}
+          </aside>
+        )}
 
         <main className="exam-main">
-          {q && (
+          {packOnly ? (
+            <div className="exam-q" style={{ justifyContent: "center", textAlign: "center", gap: 20 }}>
+              <span className="eyebrow">Your material pack</span>
+              <h1 style={{ fontSize: 36 }}>Open your files</h1>
+              <p className="muted" style={{ maxWidth: 460, margin: "0 auto" }}>
+                Your questions and readings are in your personal zip. Browse folders, open <span className="mono">.sh</span> scripts, PDFs, images and text inside this window, then submit when you are done.
+              </p>
+              <button className="btn" style={{ justifyContent: "center", alignSelf: "center" }} onClick={() => setPackOpen(true)}>Browse your files</button>
+              <button className="btn ghost" style={{ justifyContent: "center", alignSelf: "center" }} onClick={() => setConfirm(true)}>Submit exam</button>
+            </div>
+          ) : q && (
             <div className="exam-q">
               <div className="row between">
                 <span className="eyebrow">Question {idx + 1} of {qs.length}</span>
@@ -583,8 +622,9 @@ function ExamRoom({ paper, onDone }: { paper: Paper; onDone: (d: Done) => void }
           <div className="dialog">
             <h2>Submit your exam?</h2>
             <p className="muted">
-              You have answered {answered} of {qs.length} questions{unanswered ? `; ${unanswered} are unanswered` : ""}
-              {flags.size ? ` and ${flags.size} are marked for review` : ""}. You cannot change answers after submitting.
+              {packOnly
+                ? "This records that you finished. You cannot reopen your files after submitting."
+                : `You have answered ${answered} of ${qs.length} questions${unanswered ? `; ${unanswered} are unanswered` : ""}${flags.size ? ` and ${flags.size} are marked for review` : ""}. You cannot change answers after submitting.`}
             </p>
             <div className="row gap-12" style={{ justifyContent: "flex-end" }}>
               <button className="btn ghost" onClick={() => setConfirm(false)}>Keep working</button>

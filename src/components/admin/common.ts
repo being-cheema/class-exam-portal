@@ -34,6 +34,7 @@ export type Test = {
   course: string;
   code: string;
   questions: number;
+  packs?: number;
   students: number;
   courses: { id: number; name: string; code: string; home: boolean; students: number }[];
 };

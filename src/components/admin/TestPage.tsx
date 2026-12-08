@@ -76,9 +76,16 @@ function TestView({ id, notify, test, setTest }: { id: number; notify: Notify; t
         <div className="row gap-16">
           <div className="stack" style={{ alignItems: "flex-end" }}>
             <span style={{ fontWeight: 500 }}>{test.open ? "Test is open" : "Test is closed"}</span>
-            <span className="small muted">{test.open ? "Students can start now" : test.questions ? "Students see it but cannot start" : "Add questions first"}</span>
+            <span className="small muted">
+              {test.open
+                ? "Students can start now"
+                : test.questions || test.packs
+                  ? "Students see it but cannot start"
+                  : "Add questions or student packs first"}
+            </span>
           </div>
-          <button className="switch" role="switch" aria-checked={test.open} onClick={toggleOpen} aria-label="Open test" disabled={!test.open && !test.questions} />
+          <button className="switch" role="switch" aria-checked={test.open} onClick={toggleOpen} aria-label="Open test"
+            disabled={!test.open && !test.questions && !(test.packs && test.packs > 0)} />
         </div>
       </section>
 

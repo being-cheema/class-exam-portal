@@ -13,8 +13,10 @@ function isImage(mime: string | null) {
 }
 function isText(mime: string | null, name: string | null) {
   if (mime && (mime.startsWith("text/") || mime === "application/json" || mime === "application/xml" || mime === "application/sql" || mime === "application/toml")) return true;
-  const ext = (name || "").split(".").pop()?.toLowerCase() || "";
-  return ["md", "csv", "tsv", "json", "xml", "html", "htm", "css", "py", "java", "c", "cpp", "h", "hpp", "js", "ts", "tsx", "jsx", "sql", "r", "rb", "go", "rs", "yml", "yaml", "toml", "ini", "log", "txt"].includes(ext);
+  const base = (name || "").toLowerCase();
+  if (base === "makefile" || base === "dockerfile" || base === "cmakelists.txt") return true;
+  const ext = base.includes(".") ? base.split(".").pop()! : "";
+  return ["md", "csv", "tsv", "json", "xml", "html", "htm", "css", "py", "java", "c", "cpp", "cc", "h", "hpp", "cs", "js", "mjs", "cjs", "ts", "tsx", "jsx", "sql", "r", "rb", "go", "rs", "kt", "swift", "php", "pl", "lua", "sh", "bash", "zsh", "fish", "ps1", "psm1", "yml", "yaml", "toml", "ini", "cfg", "conf", "env", "log", "txt", "ipynb", "tex", "bib", "makefile", "mk"].includes(ext);
 }
 
 /** In-page document reader. PDFs are drawn onto canvases, so there is no text to copy and no browser PDF toolbar. */
