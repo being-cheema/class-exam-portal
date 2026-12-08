@@ -14,7 +14,8 @@ function key(passphrase: string, salt: Buffer, kdf: { N: number; r: number; p: n
   return crypto.scryptSync(passphrase.normalize("NFKC"), salt, 32, { ...kdf, maxmem });
 }
 
-export function unseal(text: string, passphrase: string): RosterData {
+/** Opens a sealed roster or exam-packs file. Caller checks `kind` / `courses`. */
+export function unseal(text: string, passphrase: string): Record<string, unknown> {
   const f = JSON.parse(text) as {
     format?: string;
     kdf: { N: number; r: number; p: number; salt: string };
@@ -30,7 +31,7 @@ export function unseal(text: string, passphrase: string): RosterData {
   );
   d.setAuthTag(Buffer.from(f.cipher.tag, "base64"));
   try {
-    return JSON.parse(Buffer.concat([d.update(Buffer.from(f.data, "base64")), d.final()]).toString("utf8")) as RosterData;
+    return JSON.parse(Buffer.concat([d.update(Buffer.from(f.data, "base64")), d.final()]).toString("utf8")) as Record<string, unknown>;
   } catch {
     throw new Error("Wrong passphrase");
   }
@@ -38,12 +39,16 @@ export function unseal(text: string, passphrase: string): RosterData {
 
 export function listRosterFiles(root = process.cwd()) {
   const dir = path.join(root, "roster");
-  if (!fs.existsSync(dir)) return [] as { id: string; file: string }[];
+  if (!fs.existsSync(dir)) return [] as { id: string; file: string; kind: "roster" | "packs" }[];
   return fs
     .readdirSync(dir)
     .filter((f) => f.endsWith(".enc"))
     .sort()
-    .map((f) => ({ id: f.replace(/\.enc$/, ""), file: f }));
+    .map((f) => ({
+      id: f.replace(/\.enc$/, ""),
+      file: f,
+      kind: f.includes("packs") ? ("packs" as const) : ("roster" as const),
+    }));
 }
 
 export function readRosterFile(file: string, root = process.cwd()) {

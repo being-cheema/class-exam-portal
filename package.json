@@ -11,6 +11,7 @@
     "postinstall": "node -e \"const f=require('fs');f.mkdirSync('public',{recursive:true});f.copyFileSync('node_modules/pdfjs-dist/build/pdf.worker.min.mjs','public/pdf.worker.min.mjs')\"",
     "typecheck": "tsc --noEmit",
     "seal-roster": "node scripts/seal-roster.mjs",
+    "seal-exam-packs": "node scripts/seal-exam-packs.mjs",
     "test:api": "node --env-file=.env.local scripts/e2e.mjs",
     "test:browser": "node --env-file=.env.local scripts/e2e-browser.mjs"
   },

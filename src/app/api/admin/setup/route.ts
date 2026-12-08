@@ -2,19 +2,20 @@ import { cookies } from "next/headers";
 import { ADMIN_COOKIE, isAdmin, passwordMatches, sign } from "@/lib/auth";
 import { changeAdminPassword, needsSetup, saveConfig } from "@/lib/config";
 import { db } from "@/lib/db";
+import { installExamPacks, type ExamPacksPayload } from "@/lib/examPacks";
 import { fail, json } from "@/lib/http";
-import { listRosterFiles, readRosterFile, unseal } from "@/lib/roster";
+import { listRosterFiles, readRosterFile, unseal, type RosterData } from "@/lib/roster";
 import { route } from "@/lib/retry";
 
 async function handleGET() {
-  const rosters = listRosterFiles().map((r) => ({ id: r.id, file: r.file }));
+  const rosters = listRosterFiles();
   return json({ needsSetup: needsSetup(), rosters, admin: await isAdmin() });
 }
 
 /**
  * First-time setup (no password yet): { password }
  * Change password (signed in, or with currentPassword): { password, currentPassword? }
- * Load sealed class list (signed in): { rosterId, passphrase }
+ * Load sealed class list or exam packs (signed in): { rosterId, passphrase }
  */
 async function handlePOST(req: Request) {
   const body = (await req.json().catch(() => ({}))) as {
@@ -24,12 +25,12 @@ async function handlePOST(req: Request) {
     passphrase?: string;
   };
 
-  // --- Load roster (admin only) ---
+  // --- Load sealed roster / exam packs (admin only) ---
   if (body.rosterId) {
     if (!(await isAdmin())) return fail("Not signed in", 401);
     const file = listRosterFiles().find((r) => r.id === body.rosterId);
-    if (!file) return fail("That class list was not found.");
-    let data;
+    if (!file) return fail("That sealed file was not found.");
+    let data: Record<string, unknown>;
     try {
       data = unseal(readRosterFile(file.file), String(body.passphrase || "").trim().toLowerCase());
     } catch (e) {
@@ -37,10 +38,22 @@ async function handlePOST(req: Request) {
       return fail((e as Error).message === "Wrong passphrase" ? "Wrong passphrase." : (e as Error).message, 401);
     }
     const sql = await db();
+
+    if (data.kind === "exam-packs/1") {
+      try {
+        const result = await installExamPacks(sql, data as unknown as ExamPacksPayload);
+        return json({ ok: true, type: "packs", ...result });
+      } catch (e) {
+        return fail((e as Error).message, 500);
+      }
+    }
+
+    const roster = data as unknown as RosterData;
+    if (!roster.courses) return fail("That file is not a class list or exam-packs archive.");
     const existing = await sql<{ id: number; name: string }[]>`select id, name from courses`;
     const byName = new Map(existing.map((c) => [c.name, c.id]));
     const loaded: { name: string; students: number }[] = [];
-    for (const c of data.courses) {
+    for (const c of roster.courses) {
       let id = byName.get(c.name);
       if (!id) {
         const [row] = await sql<{ id: number }[]>`insert into courses (name, code) values (${c.name}, ${c.code || ""}) returning id`;
@@ -57,7 +70,7 @@ async function handlePOST(req: Request) {
       }
       loaded.push({ name: c.name, students: c.students.length });
     }
-    return json({ ok: true, teacher: data.teacher, courses: loaded });
+    return json({ ok: true, type: "roster", teacher: roster.teacher, courses: loaded });
   }
 
   // --- Set / change password ---

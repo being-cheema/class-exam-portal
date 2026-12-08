@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { api, type Notify } from "./common";
 
 type Backup = { file: string; bytes: number; at: string };
-type Roster = { id: string; file: string };
+type Roster = { id: string; file: string; kind?: "roster" | "packs" };
 type Info = {
   studentUrl: string;
   adminUrl: string;
@@ -177,12 +177,19 @@ export default function LabStatus({ notify }: { notify: Notify }) {
       {rosters.length > 0 && (
         <section className="card pad stack gap-16">
           <div className="stack gap-8">
-            <h3>Load sealed class list</h3>
-            <p className="muted">If you have a passphrase for a roster in this copy, unlock it here any time. Safe to run again — existing courses are kept and students are merged.</p>
+            <h3>Unlock sealed class list / exam packs</h3>
+            <p className="muted">
+              Class lists load students. <b>Exam packs</b> (e.g. Srijanee Cyber) unlock each student&apos;s case zip into the test Materials.
+              Safe to run again. Use the passphrase when ma&apos;am sends it.
+            </p>
           </div>
           <div className="row gap-12 wrap">
-            <select className="select" style={{ width: 200 }} value={rosterId} onChange={(e) => setRosterId(e.target.value)}>
-              {rosters.map((r) => <option key={r.id} value={r.id}>{r.id}</option>)}
+            <select className="select" style={{ width: 280 }} value={rosterId} onChange={(e) => setRosterId(e.target.value)}>
+              {rosters.map((r) => (
+                <option key={r.id} value={r.id}>
+                  {r.id}{r.kind === "packs" ? " (exam packs)" : " (class list)"}
+                </option>
+              ))}
             </select>
             <input className="input grow" type="password" placeholder="Passphrase" value={pass} onChange={(e) => setPass(e.target.value)} />
             <button
@@ -192,11 +199,18 @@ export default function LabStatus({ notify }: { notify: Notify }) {
                 setBusy("roster");
                 setErr("");
                 try {
-                  const r = await api<{ teacher: string; courses: { name: string; students: number }[] }>("/api/admin/setup", {
+                  const r = await api<{
+                    type?: string;
+                    teacher?: string;
+                    title?: string;
+                    packs?: number;
+                    courses?: { name: string; students: number }[] | string[];
+                  }>("/api/admin/setup", {
                     method: "POST",
                     body: JSON.stringify({ rosterId, passphrase: pass }),
                   });
-                  notify(`Loaded ${r.teacher}`);
+                  if (r.type === "packs") notify(`Loaded ${r.packs} packs · ${r.title}`);
+                  else notify(`Loaded ${r.teacher}`);
                   setPass("");
                   window.location.reload();
                 } catch (e) {
@@ -206,7 +220,7 @@ export default function LabStatus({ notify }: { notify: Notify }) {
                 }
               }}
             >
-              {busy === "roster" ? "Opening…" : "Load"}
+              {busy === "roster" ? "Opening…" : "Unlock"}
             </button>
           </div>
         </section>

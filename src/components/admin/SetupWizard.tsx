@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { api } from "./common";
 
-type Roster = { id: string; file: string };
+type Roster = { id: string; file: string; kind?: "roster" | "packs" };
 
 /** First visit: pick an admin password, optionally unlock the sealed class list. All in the browser. */
 export default function SetupWizard({ onDone }: { onDone: () => void }) {
@@ -96,7 +96,11 @@ export default function SetupWizard({ onDone }: { onDone: () => void }) {
                 <div className="field">
                   <label className="label" htmlFor="who">Whose class list?</label>
                   <select id="who" className="select" value={rosterId} onChange={(e) => setRosterId(e.target.value)}>
-                    {rosters.map((r) => <option key={r.id} value={r.id}>{r.id}</option>)}
+                    {rosters.map((r) => (
+                      <option key={r.id} value={r.id}>
+                        {r.id}{r.kind === "packs" ? " (exam packs)" : ""}
+                      </option>
+                    ))}
                   </select>
                 </div>
                 <div className="field">

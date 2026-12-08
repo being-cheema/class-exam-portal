@@ -8,4 +8,7 @@ ADMIN_CREDENTIALS.txt
 next-env.d.ts
 data
 test-data
+tmp-srijanee-packs
 ROSTER_PASSPHRASES.txt
+.env.vercel
+.vercel

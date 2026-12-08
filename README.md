@@ -28,6 +28,8 @@ live, like a hawk. A hawk with a gradebook.
 - **Optional per-student material packs.** On a test's **Materials** tab, upload a unique `.zip` per roll
   (or a zip-of-zips). That student alone gets an in-exam **Your files** browser. Leave the tab empty and the
   exam is unchanged — so one teacher can use packs and another can ignore them.
+- **Sealed exam packs.** Srijanee's Cyber cases ship as `roster/srijanee-cyber-packs.enc`. Unlock from
+  admin with the packs passphrase — it creates the test, enrols both sections, and loads each student's case.
 - **Roll number sign-in.** That's it. No passwords for students to forget five minutes before the exam.
 - **Many courses, many tests, shared tests.** One test can be given to Section A and Section B at once, with
   one results table and a course column so you can tell the sections apart.
