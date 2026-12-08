@@ -32,6 +32,7 @@ function pipedLine() {
       while (piped.waiters.length) {
         const i = piped.buf.indexOf("\n");
         if (i < 0 && !piped.ended) return;
+        if (i < 0 && !piped.buf) die("Setup needs answers, but the input ended. Run `npm run setup` in a terminal.");
         const line = i < 0 ? piped.buf : piped.buf.slice(0, i);
         piped.buf = i < 0 ? "" : piped.buf.slice(i + 1);
         piped.waiters.shift()(line.replace(/\r$/, ""));
@@ -90,7 +91,7 @@ async function yes(question, def = true) {
 
 function run(cmd, args, env = {}) {
   return new Promise((resolve, reject) => {
-    const p = spawn(cmd, args, { stdio: "inherit", shell: win, env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1", ...env } });
+    const p = spawn(cmd, args, { stdio: ["ignore", "inherit", "inherit"], shell: win, env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1", ...env } });
     p.on("exit", (code) => (code === 0 ? resolve() : reject(new Error(`${cmd} ${args.join(" ")} failed (exit ${code})`))));
     p.on("error", reject);
   });
