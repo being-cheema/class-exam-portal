@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Reader, { type Doc } from "./Reader";
+import PackBrowser from "./PackBrowser";
 
 type TestInfo = {
   id: number;
@@ -35,6 +36,7 @@ type Paper = {
   seq: number;
   maxViolations: number;
   violations: number;
+  hasPack?: boolean;
   questions: Question[];
 };
 
@@ -326,6 +328,7 @@ function ExamRoom({ paper, onDone }: { paper: Paper; onDone: (d: Done) => void }
   const [answers, setAnswers] = useState<Record<string, number>>(paper.answers ?? {});
   const [flags, setFlags] = useState<Set<number>>(new Set());
   const [doc, setDoc] = useState<Doc | null>(null);
+  const [packOpen, setPackOpen] = useState(false);
   const files = usePreloadedFiles(qs);
   const [confirm, setConfirm] = useState(false);
   const [warning, setWarning] = useState<string | null>(null);
@@ -504,6 +507,7 @@ function ExamRoom({ paper, onDone }: { paper: Paper; onDone: (d: Done) => void }
           </span>
         )}
         <span className="small muted" aria-live="polite">{saveState === "saving" ? "Saving…" : saveState === "offline" ? "Not saved, retrying…" : "All answers saved"}</span>
+        {paper.hasPack && <button className="btn ghost" onClick={() => setPackOpen(true)}>Your files</button>}
         <span className={`timer ${left < 5 * 60000 ? "low" : ""}`} aria-label="Time left">{String(mins).padStart(2, "0")}:{String(secs).padStart(2, "0")}</span>
         <button className="btn" onClick={() => setConfirm(true)}>Submit</button>
       </header>
@@ -525,6 +529,11 @@ function ExamRoom({ paper, onDone }: { paper: Paper; onDone: (d: Done) => void }
             <span><i />Not answered</span>
             <span><i style={{ borderRadius: "50%", width: 8, height: 8, background: "var(--ink)", margin: "0 10px 0 2px" }} />Marked for review</span>
           </div>
+          {paper.hasPack && (
+            <button className="btn ghost sm" style={{ justifyContent: "center" }} onClick={() => setPackOpen(true)}>
+              Open your files
+            </button>
+          )}
         </aside>
 
         <main className="exam-main">
@@ -567,6 +576,7 @@ function ExamRoom({ paper, onDone }: { paper: Paper; onDone: (d: Done) => void }
       </div>
 
       {doc && <Reader doc={doc} onClose={() => setDoc(null)} />}
+      <PackBrowser open={packOpen} onClose={() => setPackOpen(false)} />
 
       {confirm && (
         <div className="overlay">

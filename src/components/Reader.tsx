@@ -5,18 +5,33 @@ import { useEffect, useRef, useState } from "react";
 /** `url` is where the file lives; it may be a preloaded in-memory copy (blob: URL). */
 export type Doc = { url: string; name: string | null; mime: string | null };
 
+function isPdf(mime: string | null) {
+  return mime === "application/pdf";
+}
+function isImage(mime: string | null) {
+  return !!mime && mime.startsWith("image/");
+}
+function isText(mime: string | null, name: string | null) {
+  if (mime && (mime.startsWith("text/") || mime === "application/json" || mime === "application/xml" || mime === "application/sql" || mime === "application/toml")) return true;
+  const ext = (name || "").split(".").pop()?.toLowerCase() || "";
+  return ["md", "csv", "tsv", "json", "xml", "html", "htm", "css", "py", "java", "c", "cpp", "h", "hpp", "js", "ts", "tsx", "jsx", "sql", "r", "rb", "go", "rs", "yml", "yaml", "toml", "ini", "log", "txt"].includes(ext);
+}
+
 /** In-page document reader. PDFs are drawn onto canvases, so there is no text to copy and no browser PDF toolbar. */
 export default function Reader({ doc, onClose }: { doc: Doc; onClose: () => void }) {
   const host = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1.3);
   const [pages, setPages] = useState(0);
   const [error, setError] = useState("");
-  const isPdf = doc.mime === "application/pdf";
+  const [text, setText] = useState<string | null>(null);
+  const pdfMode = isPdf(doc.mime);
+  const imageMode = isImage(doc.mime);
+  const textMode = !pdfMode && !imageMode && isText(doc.mime, doc.name);
   const src = doc.url;
   const pdfRef = useRef<unknown>(null);
 
   useEffect(() => {
-    if (!isPdf) return;
+    if (!pdfMode) return;
     let cancelled = false;
     (async () => {
       try {
@@ -34,7 +49,7 @@ export default function Reader({ doc, onClose }: { doc: Doc; onClose: () => void
     return () => {
       cancelled = true;
     };
-  }, [isPdf, src]);
+  }, [pdfMode, src]);
 
   useEffect(() => {
     const pdf = pdfRef.current as import("pdfjs-dist").PDFDocumentProxy | null;
@@ -61,22 +76,49 @@ export default function Reader({ doc, onClose }: { doc: Doc; onClose: () => void
     };
   }, [pages, scale]);
 
+  useEffect(() => {
+    if (!textMode) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch(src);
+        if (!res.ok) throw new Error("fail");
+        const body = await res.text();
+        if (!cancelled) setText(body);
+      } catch {
+        if (!cancelled) setError("Could not open this file.");
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [textMode, src]);
+
   return (
     <div className="reader locked" role="dialog" aria-label={doc.name ?? "Document"}>
       <div className="reader-bar">
         <span className="eyebrow">Document</span>
         <span className="grow" style={{ fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{doc.name}</span>
-        {isPdf && <span className="small muted">{pages ? `${pages} page${pages > 1 ? "s" : ""}` : "Loading…"}</span>}
-        <button className="btn ghost sm" onClick={() => setScale((s) => Math.max(0.6, +(s - 0.2).toFixed(1)))} aria-label="Zoom out">−</button>
-        <span className="small mono" style={{ width: 44, textAlign: "center" }}>{Math.round(scale * 77)}%</span>
-        <button className="btn ghost sm" onClick={() => setScale((s) => Math.min(3, +(s + 0.2).toFixed(1)))} aria-label="Zoom in">+</button>
+        {pdfMode && <span className="small muted">{pages ? `${pages} page${pages > 1 ? "s" : ""}` : "Loading…"}</span>}
+        {(pdfMode || imageMode) && (
+          <>
+            <button className="btn ghost sm" onClick={() => setScale((s) => Math.max(0.6, +(s - 0.2).toFixed(1)))} aria-label="Zoom out">−</button>
+            <span className="small mono" style={{ width: 44, textAlign: "center" }}>{Math.round(scale * 77)}%</span>
+            <button className="btn ghost sm" onClick={() => setScale((s) => Math.min(3, +(s + 0.2).toFixed(1)))} aria-label="Zoom in">+</button>
+          </>
+        )}
         <button className="btn sm" onClick={onClose}>Close</button>
       </div>
-      <div className="reader-body">
+      <div className={`reader-body ${textMode ? "reader-text-wrap" : ""}`}>
         {error && <p className="error">{error}</p>}
-        {isPdf ? <div ref={host} className="stack gap-16" style={{ alignItems: "center" }} /> : (
+        {pdfMode && <div ref={host} className="stack gap-16" style={{ alignItems: "center" }} />}
+        {imageMode && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={src} alt={doc.name ?? ""} style={{ width: `${scale * 60}%` }} draggable={false} />
+        )}
+        {textMode && text !== null && <pre className="reader-text">{text}</pre>}
+        {!pdfMode && !imageMode && !textMode && !error && (
+          <p className="muted">This file type cannot be previewed inside the exam. Ask the invigilator if you need it as a PDF or text file.</p>
         )}
       </div>
     </div>

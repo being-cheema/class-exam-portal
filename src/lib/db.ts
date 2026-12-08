@@ -161,6 +161,27 @@ const SCHEMA = [
      course_id int not null references courses(id) on delete cascade,
      primary key (test_id, course_id))`,
   `create index if not exists test_courses_course on test_courses(course_id)`,
+  // Optional per-student material packs (zip uploaded by the teacher). Unused tests simply have no rows.
+  `create table if not exists student_packs (
+     test_id int not null references tests(id) on delete cascade,
+     roll text not null references students(roll) on delete cascade on update cascade,
+     zip_name text not null,
+     file_count int not null default 0,
+     total_bytes int not null default 0,
+     uploaded_at timestamptz not null default now(),
+     primary key (test_id, roll))`,
+  `create table if not exists student_pack_files (
+     id serial primary key,
+     test_id int not null,
+     roll text not null,
+     path text not null,
+     name text not null,
+     mime text not null,
+     size int not null,
+     key text not null unique,
+     foreign key (test_id, roll) references student_packs(test_id, roll) on delete cascade,
+     unique (test_id, roll, path))`,
+  `create index if not exists student_pack_files_owner on student_pack_files(test_id, roll)`,
 ];
 
 const g = globalThis as unknown as { __pg?: PGlite; __ready?: Promise<Sql> };

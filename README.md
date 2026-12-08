@@ -25,6 +25,9 @@ live, like a hawk. A hawk with a gradebook.
   Like a medieval peasant, but with a mouse.
 - **Images and PDFs inside questions.** PDFs open in a reader *inside* the page, so nobody "needs to open a
   new tab to read the case study." Nice try.
+- **Optional per-student material packs.** On a test's **Materials** tab, upload a unique `.zip` per roll
+  (or a zip-of-zips). That student alone gets an in-exam **Your files** browser. Leave the tab empty and the
+  exam is unchanged — so one teacher can use packs and another can ignore them.
 - **Roll number sign-in.** That's it. No passwords for students to forget five minutes before the exam.
 - **Many courses, many tests, shared tests.** One test can be given to Section A and Section B at once, with
   one results table and a course column so you can tell the sections apart.

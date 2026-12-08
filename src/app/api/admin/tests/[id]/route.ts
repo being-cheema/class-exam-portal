@@ -1,5 +1,6 @@
 import { db, pruneMedia } from "@/lib/db";
 import { fail, guardAdmin, json } from "@/lib/http";
+import { deleteAllPacks } from "@/lib/packs";
 import { getTest, toId } from "@/lib/tests";
 import { route } from "@/lib/retry";
 
@@ -55,7 +56,9 @@ async function handleDELETE(_req: Request, { params }: Ctx) {
   const no = await guardAdmin();
   if (no) return no;
   const sql = await db();
-  await sql`delete from tests where id = ${toId((await params).id)}`;
+  const id = toId((await params).id);
+  await deleteAllPacks(sql, id);
+  await sql`delete from tests where id = ${id}`;
   await pruneMedia(sql);
   return json({ ok: true });
 }

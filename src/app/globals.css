@@ -119,6 +119,24 @@ a { color: inherit; }
 .reader-bar { display: flex; align-items: center; gap: 12px; padding: 0 20px; border-bottom: 1px solid var(--line); background: var(--bg); }
 .reader-body { overflow: auto; padding: 28px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
 .reader-body canvas, .reader-body img { background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 0 0 1px var(--line); max-width: none; }
+.reader-body.reader-text-wrap { align-items: stretch; }
+.reader-text {
+  margin: 0; padding: 20px 22px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; line-height: 1.55;
+  white-space: pre-wrap; word-break: break-word; color: var(--ink); max-width: 920px; width: 100%;
+}
+.pack-browser { z-index: 55; }
+.pack-body { align-items: stretch; }
+.pack-panel { width: min(720px, 100%); margin: 0 auto; }
+.pack-tree { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.pack-tree ul { list-style: none; margin: 4px 0 4px; padding: 0; }
+.pack-row {
+  display: flex; align-items: center; gap: 10px; width: 100%; font: inherit; font-size: 14px; color: var(--ink);
+  background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; cursor: pointer; text-align: left;
+}
+.pack-row:hover:not(:disabled) { border-color: var(--ink); }
+.pack-row:disabled { opacity: .55; cursor: not-allowed; }
+.pack-ico { width: 14px; color: var(--muted); flex: none; }
 
 /* ---------- Admin ---------- */
 .admin { min-height: 100vh; background: var(--bg); }

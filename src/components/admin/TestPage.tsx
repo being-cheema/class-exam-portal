@@ -5,11 +5,12 @@ import { useCallback, useEffect, useState } from "react";
 import AdminShell from "./AdminShell";
 import Results from "./Results";
 import Questions from "./Questions";
+import Packs from "./Packs";
 import TestSettings from "./TestSettings";
 import ShareDialog from "./ShareDialog";
 import { api, type Notify, type Question, type Test } from "./common";
 
-const TABS = ["Results", "Questions", "Settings"] as const;
+const TABS = ["Results", "Questions", "Materials", "Settings"] as const;
 type Tab = (typeof TABS)[number];
 
 export default function TestPage({ id }: { id: number }) {
@@ -89,6 +90,7 @@ function TestView({ id, notify, test, setTest }: { id: number; notify: Notify; t
 
       {tab === "Results" && <Results key={test.courses.map((c) => c.id).join()} test={test} notify={notify} />}
       {tab === "Questions" && <Questions test={test} notify={notify} onChange={load} />}
+      {tab === "Materials" && <Packs test={test} notify={notify} />}
       {tab === "Settings" && <TestSettings test={test} notify={notify} onSaved={(t) => setTest({ ...test, ...t })} />}
       {sharing && <ShareDialog test={test} notify={notify} onClose={() => setSharing(false)} onSaved={load} />}
     </>
