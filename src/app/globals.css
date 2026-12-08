@@ -91,9 +91,15 @@ a { color: inherit; }
 .exam { height: 100vh; display: grid; grid-template-rows: 60px 1fr; background: var(--bg); }
 .exam-top { display: flex; align-items: center; gap: 20px; padding: 0 24px; border-bottom: 1px solid var(--line); }
 .exam-body { display: grid; grid-template-columns: 280px 1fr; min-height: 0; }
+.exam-body.with-pack { grid-template-columns: 220px minmax(0, 1fr) minmax(360px, 44%); }
+.exam-body.pack-only { grid-template-columns: minmax(0, 1fr) minmax(380px, 50%); }
+.exam-body.pack-only:not(.with-pack) { grid-template-columns: 1fr; }
 .exam-body:has(> .exam-main:only-child) { grid-template-columns: 1fr; }
 .exam-side { border-right: 1px solid var(--line); padding: 20px; overflow: auto; display: flex; flex-direction: column; gap: 18px; background: var(--paper); }
-.exam-main { overflow: auto; padding: 40px 56px 32px; display: flex; flex-direction: column; }
+.exam-main { overflow: auto; padding: 40px 56px 32px; display: flex; flex-direction: column; min-width: 0; }
+.exam-body.with-pack .exam-main { padding: 28px 28px 24px; }
+.exam-body.with-pack .exam-q { max-width: none; }
+.exam-body.with-pack .qtext { font-size: 20px; }
 .exam-q { max-width: 760px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; flex: 1; }
 .qtext { font-family: var(--serif); font-size: 22px; line-height: 1.45; white-space: pre-wrap; }
 .qimg { max-width: 100%; max-height: 360px; object-fit: contain; border: 1px solid var(--line); border-radius: 8px; align-self: flex-start; background: #fff; }
@@ -132,14 +138,28 @@ a { color: inherit; }
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; line-height: 1.55;
   white-space: pre-wrap; word-break: break-word; color: var(--ink); max-width: 920px; width: 100%;
 }
-.pack-browser { z-index: 55; }
-.pack-body { align-items: stretch; }
-.pack-panel { width: min(720px, 100%); margin: 0 auto; }
+.exam-pack {
+  border-left: 1px solid var(--line); background: var(--paper); min-width: 0; min-height: 0;
+  display: grid; grid-template-rows: 56px 1fr;
+}
+.exam-pack-bar {
+  display: flex; align-items: center; gap: 12px; padding: 0 14px;
+  border-bottom: 1px solid var(--line); background: var(--bg);
+}
+.exam-pack-body { overflow: auto; padding: 14px; }
+.exam-pack-viewer { min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+.reader-docked {
+  position: relative; inset: auto; z-index: auto; flex: 1; min-height: 0;
+  border: 0; box-shadow: none;
+}
+.reader-docked .reader-bar { padding: 0 12px; height: 48px; }
+.reader-docked .reader-body { padding: 14px; align-items: stretch; }
+.reader-docked .reader-text { max-width: none; font-size: 12.5px; padding: 14px 16px; }
 .pack-tree { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
 .pack-tree ul { list-style: none; margin: 4px 0 4px; padding: 0; }
 .pack-row {
-  display: flex; align-items: center; gap: 10px; width: 100%; font: inherit; font-size: 14px; color: var(--ink);
-  background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; cursor: pointer; text-align: left;
+  display: flex; align-items: center; gap: 10px; width: 100%; font: inherit; font-size: 13px; color: var(--ink);
+  background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; cursor: pointer; text-align: left;
 }
 .pack-row:hover:not(:disabled) { border-color: var(--ink); }
 .pack-row:disabled { opacity: .55; cursor: not-allowed; }
@@ -167,9 +187,15 @@ a { color: inherit; }
 .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 999px; font-size: 14px; z-index: 100; }
 .drop { border: 1px dashed var(--line-2); border-radius: var(--radius); padding: 18px; text-align: center; color: var(--muted); font-size: 14px; }
 
+@media (max-width: 1100px) {
+  .exam-body.with-pack { grid-template-columns: 200px minmax(0, 1fr) minmax(300px, 40%); }
+}
 @media (max-width: 900px) {
-  .exam-body { grid-template-columns: 1fr; }
+  .exam-body,
+  .exam-body.with-pack,
+  .exam-body.pack-only { grid-template-columns: 1fr; }
   .exam-side { display: none; }
+  .exam-pack { border-left: 0; border-top: 1px solid var(--line); max-height: 45vh; }
   .exam-main { padding: 24px; }
   .two, .stats { grid-template-columns: 1fr; }
   .stat { border-right: 0; border-bottom: 1px solid var(--line); }

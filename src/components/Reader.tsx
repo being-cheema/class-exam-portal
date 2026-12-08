@@ -19,8 +19,9 @@ function isText(mime: string | null, name: string | null) {
   return ["md", "csv", "tsv", "json", "xml", "html", "htm", "css", "py", "java", "c", "cpp", "cc", "h", "hpp", "cs", "js", "mjs", "cjs", "ts", "tsx", "jsx", "sql", "r", "rb", "go", "rs", "kt", "swift", "php", "pl", "lua", "sh", "bash", "zsh", "fish", "ps1", "psm1", "yml", "yaml", "toml", "ini", "cfg", "conf", "env", "log", "txt", "ipynb", "tex", "bib", "makefile", "mk"].includes(ext);
 }
 
-/** In-page document reader. PDFs are drawn onto canvases, so there is no text to copy and no browser PDF toolbar. */
-export default function Reader({ doc, onClose }: { doc: Doc; onClose: () => void }) {
+/** In-page document reader. PDFs are drawn onto canvases, so there is no text to copy and no browser PDF toolbar.
+ *  `docked` = right-hand exam panel (not a full-screen takeover). */
+export default function Reader({ doc, onClose, docked = false }: { doc: Doc; onClose: () => void; docked?: boolean }) {
   const host = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1.3);
   const [pages, setPages] = useState(0);
@@ -97,7 +98,7 @@ export default function Reader({ doc, onClose }: { doc: Doc; onClose: () => void
   }, [textMode, src]);
 
   return (
-    <div className="reader locked" role="dialog" aria-label={doc.name ?? "Document"}>
+    <div className={`reader locked${docked ? " reader-docked" : ""}`} role="dialog" aria-label={doc.name ?? "Document"}>
       <div className="reader-bar">
         <span className="eyebrow">Document</span>
         <span className="grow" style={{ fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{doc.name}</span>
@@ -109,7 +110,7 @@ export default function Reader({ doc, onClose }: { doc: Doc; onClose: () => void
             <button className="btn ghost sm" onClick={() => setScale((s) => Math.min(3, +(s + 0.2).toFixed(1)))} aria-label="Zoom in">+</button>
           </>
         )}
-        <button className="btn sm" onClick={onClose}>Close</button>
+        <button className="btn sm" onClick={onClose}>{docked ? "Files" : "Close"}</button>
       </div>
       <div className={`reader-body ${textMode ? "reader-text-wrap" : ""}`}>
         {error && <p className="error">{error}</p>}

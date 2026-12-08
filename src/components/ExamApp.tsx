@@ -476,7 +476,8 @@ function ExamRoom({ paper, onDone }: { paper: Paper; onDone: (d: Done) => void }
   const [answers, setAnswers] = useState<Record<string, number>>(paper.answers ?? {});
   const [flags, setFlags] = useState<Set<number>>(new Set());
   const [doc, setDoc] = useState<Doc | null>(null);
-  const [packOpen, setPackOpen] = useState(!!paper.hasPack && qs.length === 0);
+  // Keep the pack on the right whenever the student has files (MCQ + evidence side by side).
+  const [packOpen, setPackOpen] = useState(!!paper.hasPack);
   const files = usePreloadedFiles(qs);
   const packOnly = qs.length === 0 && !!paper.hasPack;
   const [confirm, setConfirm] = useState(false);
@@ -656,12 +657,16 @@ function ExamRoom({ paper, onDone }: { paper: Paper; onDone: (d: Done) => void }
           </span>
         )}
         <span className="small muted" aria-live="polite">{saveState === "saving" ? "Saving…" : saveState === "offline" ? "Not saved, retrying…" : "All answers saved"}</span>
-        {paper.hasPack && <button className="btn ghost" onClick={() => setPackOpen(true)}>Your files</button>}
+        {paper.hasPack && (
+          <button className="btn ghost" onClick={() => setPackOpen((v) => !v)}>
+            {packOpen ? "Hide files" : "Your files"}
+          </button>
+        )}
         <span className={`timer ${left < 5 * 60000 ? "low" : ""}`} aria-label="Time left">{String(mins).padStart(2, "0")}:{String(secs).padStart(2, "0")}</span>
         <button className="btn" onClick={() => setConfirm(true)}>Submit</button>
       </header>
 
-      <div className="exam-body">
+      <div className={`exam-body${packOpen ? " with-pack" : ""}${packOnly ? " pack-only" : ""}`}>
         {!packOnly && (
           <aside className="exam-side">
             <div className="row between">
@@ -679,9 +684,9 @@ function ExamRoom({ paper, onDone }: { paper: Paper; onDone: (d: Done) => void }
               <span><i />Not answered</span>
               <span><i style={{ borderRadius: "50%", width: 8, height: 8, background: "var(--ink)", margin: "0 10px 0 2px" }} />Marked for review</span>
             </div>
-            {paper.hasPack && (
+            {paper.hasPack && !packOpen && (
               <button className="btn ghost sm" style={{ justifyContent: "center" }} onClick={() => setPackOpen(true)}>
-                Open your files
+                Show your files
               </button>
             )}
           </aside>
@@ -691,11 +696,13 @@ function ExamRoom({ paper, onDone }: { paper: Paper; onDone: (d: Done) => void }
           {packOnly ? (
             <div className="exam-q" style={{ justifyContent: "center", textAlign: "center", gap: 20 }}>
               <span className="eyebrow">Your material pack</span>
-              <h1 style={{ fontSize: 36 }}>Open your files</h1>
+              <h1 style={{ fontSize: 36 }}>Files on the right</h1>
               <p className="muted" style={{ maxWidth: 460, margin: "0 auto" }}>
-                Your questions and readings are in your personal zip. Browse folders, open <span className="mono">.sh</span> scripts, PDFs, images and text inside this window, then submit when you are done.
+                Browse folders and open files in the right panel. Enter answers in the portal as instructed, then submit when you are done.
               </p>
-              <button className="btn" style={{ justifyContent: "center", alignSelf: "center" }} onClick={() => setPackOpen(true)}>Browse your files</button>
+              {!packOpen && (
+                <button className="btn" style={{ justifyContent: "center", alignSelf: "center" }} onClick={() => setPackOpen(true)}>Show your files</button>
+              )}
               <button className="btn ghost" style={{ justifyContent: "center", alignSelf: "center" }} onClick={() => setConfirm(true)}>Submit exam</button>
             </div>
           ) : q && (
@@ -734,10 +741,11 @@ function ExamRoom({ paper, onDone }: { paper: Paper; onDone: (d: Done) => void }
             </div>
           )}
         </main>
+
+        <PackBrowser open={packOpen} onClose={() => setPackOpen(false)} />
       </div>
 
       {doc && <Reader doc={doc} onClose={() => setDoc(null)} />}
-      <PackBrowser open={packOpen} onClose={() => setPackOpen(false)} />
 
       {confirm && (
         <div className="overlay">

@@ -51,7 +51,7 @@ function Tree({ nodes, depth, onOpen }: { nodes: Node[]; depth: number; onOpen: 
   );
 }
 
-/** In-exam browser for the student's own zip pack. Renders nothing when no pack was uploaded for them. */
+/** Right-side in-exam file panel. Files open inside this column — questions stay visible on the left. */
 export default function PackBrowser({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [pack, setPack] = useState<Pack | null>(null);
   const [err, setErr] = useState("");
@@ -79,30 +79,44 @@ export default function PackBrowser({ open, onClose }: { open: boolean; onClose:
   if (!open) return null;
 
   return (
-    <>
-      <div className="reader locked pack-browser" role="dialog" aria-label="Your files">
-        <div className="reader-bar">
+    <aside className="exam-pack locked" aria-label="Your files">
+      <div className="exam-pack-bar">
+        <div className="stack gap-2 grow" style={{ minWidth: 0 }}>
           <span className="eyebrow">Your files</span>
-          <span className="grow" style={{ fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+          <span style={{ fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
             {pack?.zipName ? pack.zipName.replace(/\.zip$/i, "") : "Material pack"}
-            {pack?.files ? ` · ${pack.files} file${pack.files === 1 ? "" : "s"}` : ""}
+            {pack?.files ? ` · ${pack.files} files` : ""}
           </span>
-          <button className="btn sm" onClick={onClose}>Back to exam</button>
         </div>
-        <div className="reader-body pack-body">
+        <button className="btn ghost sm" onClick={onClose}>Hide</button>
+      </div>
+
+      {doc ? (
+        <div className="exam-pack-viewer">
+          <Reader doc={doc} onClose={() => setDoc(null)} docked />
+        </div>
+      ) : (
+        <div className="exam-pack-body">
           {err && <p className="error">{err}</p>}
           {!pack && !err && <p className="muted">Loading your files…</p>}
-          {pack && !pack.hasPack && <p className="muted">No material pack was uploaded for your roll number. Ask the invigilator if that looks wrong.</p>}
+          {pack && !pack.hasPack && (
+            <p className="muted">No material pack was uploaded for your roll number. Ask the invigilator if that looks wrong.</p>
+          )}
           {pack?.hasPack && (
-            <div className="pack-panel">
-              <p className="small muted" style={{ marginBottom: 12 }}>Open a file to read it here. Nothing downloads, and you cannot leave the exam.</p>
-              <Tree nodes={pack.tree} depth={0} onOpen={(n) => setDoc({ url: `/api/exam/pack/file/${n.key}`, name: n.name, mime: n.mime || null })} />
-            </div>
+            <>
+              <p className="small muted" style={{ marginBottom: 10 }}>
+                Open a file here — the exam stays on the left. Nothing downloads.
+              </p>
+              <Tree
+                nodes={pack.tree}
+                depth={0}
+                onOpen={(n) => setDoc({ url: `/api/exam/pack/file/${n.key}`, name: n.name, mime: n.mime || null })}
+              />
+            </>
           )}
         </div>
-      </div>
-      {doc && <Reader doc={doc} onClose={() => setDoc(null)} />}
-    </>
+      )}
+    </aside>
   );
 }
 
