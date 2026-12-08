@@ -21,7 +21,25 @@ function isText(mime: string | null, name: string | null) {
 
 /** In-page document reader. PDFs are drawn onto canvases, so there is no text to copy and no browser PDF toolbar.
  *  `docked` = right-hand exam panel (not a full-screen takeover). */
-export default function Reader({ doc, onClose, docked = false }: { doc: Doc; onClose: () => void; docked?: boolean }) {
+export default function Reader({
+  doc,
+  onClose,
+  docked = false,
+  onPrev,
+  onNext,
+  hasPrev = false,
+  hasNext = false,
+  positionLabel,
+}: {
+  doc: Doc;
+  onClose: () => void;
+  docked?: boolean;
+  onPrev?: () => void;
+  onNext?: () => void;
+  hasPrev?: boolean;
+  hasNext?: boolean;
+  positionLabel?: string;
+}) {
   const host = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1.3);
   const [pages, setPages] = useState(0);
@@ -32,6 +50,14 @@ export default function Reader({ doc, onClose, docked = false }: { doc: Doc; onC
   const textMode = !pdfMode && !imageMode && isText(doc.mime, doc.name);
   const src = doc.url;
   const pdfRef = useRef<unknown>(null);
+
+  useEffect(() => {
+    setError("");
+    setText(null);
+    setPages(0);
+    setScale(1.3);
+    pdfRef.current = null;
+  }, [src]);
 
   useEffect(() => {
     if (!pdfMode) return;
@@ -108,6 +134,13 @@ export default function Reader({ doc, onClose, docked = false }: { doc: Doc; onC
             <button className="btn ghost sm" onClick={() => setScale((s) => Math.max(0.6, +(s - 0.2).toFixed(1)))} aria-label="Zoom out">−</button>
             <span className="small mono" style={{ width: 44, textAlign: "center" }}>{Math.round(scale * 77)}%</span>
             <button className="btn ghost sm" onClick={() => setScale((s) => Math.min(3, +(s + 0.2).toFixed(1)))} aria-label="Zoom in">+</button>
+          </>
+        )}
+        {(onPrev || onNext) && (
+          <>
+            <button className="btn ghost sm" onClick={onPrev} disabled={!hasPrev} aria-label="Previous file">← Prev</button>
+            {positionLabel && <span className="small muted mono">{positionLabel}</span>}
+            <button className="btn ghost sm" onClick={onNext} disabled={!hasNext} aria-label="Next file">Next →</button>
           </>
         )}
         <button className="btn sm" onClick={onClose}>{docked ? "Files" : "Close"}</button>

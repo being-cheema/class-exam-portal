@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Reader, { type Doc } from "./Reader";
 
 type Node = {
@@ -21,6 +21,18 @@ function size(n?: number) {
   if (n < 1024) return `${n} B`;
   if (n < 1024 * 1024) return `${(n / 1024).toFixed(0)} KB`;
   return `${(n / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function flattenPreviewable(nodes: Node[]): Node[] {
+  const out: Node[] = [];
+  const walk = (list: Node[]) => {
+    for (const n of list) {
+      if (n.dir && n.children) walk(n.children);
+      else if (!n.dir && n.preview && n.key) out.push(n);
+    }
+  };
+  walk(nodes);
+  return out;
 }
 
 function Tree({ nodes, depth, onOpen }: { nodes: Node[]; depth: number; onOpen: (n: Node) => void }) {
@@ -56,6 +68,16 @@ export default function PackBrowser({ open, onClose }: { open: boolean; onClose:
   const [pack, setPack] = useState<Pack | null>(null);
   const [err, setErr] = useState("");
   const [doc, setDoc] = useState<Doc | null>(null);
+  const [fileIndex, setFileIndex] = useState(0);
+
+  const previewFiles = useMemo(() => (pack?.tree ? flattenPreviewable(pack.tree) : []), [pack]);
+
+  const openAt = useCallback((idx: number) => {
+    const n = previewFiles[idx];
+    if (!n?.key) return;
+    setFileIndex(idx);
+    setDoc({ url: `/api/exam/pack/file/${n.key}`, name: n.name, mime: n.mime || null });
+  }, [previewFiles]);
 
   const load = useCallback(async () => {
     try {
@@ -72,9 +94,25 @@ export default function PackBrowser({ open, onClose }: { open: boolean; onClose:
     if (open) {
       setErr("");
       setDoc(null);
+      setFileIndex(0);
       load();
     }
   }, [open, load]);
+
+  useEffect(() => {
+    if (!doc) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowLeft" && fileIndex > 0) {
+        e.preventDefault();
+        openAt(fileIndex - 1);
+      } else if (e.key === "ArrowRight" && fileIndex < previewFiles.length - 1) {
+        e.preventDefault();
+        openAt(fileIndex + 1);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [doc, fileIndex, openAt, previewFiles.length]);
 
   if (!open) return null;
 
@@ -93,7 +131,16 @@ export default function PackBrowser({ open, onClose }: { open: boolean; onClose:
 
       {doc ? (
         <div className="exam-pack-viewer">
-          <Reader doc={doc} onClose={() => setDoc(null)} docked />
+          <Reader
+            doc={doc}
+            onClose={() => setDoc(null)}
+            docked
+            onPrev={() => openAt(fileIndex - 1)}
+            onNext={() => openAt(fileIndex + 1)}
+            hasPrev={fileIndex > 0}
+            hasNext={fileIndex < previewFiles.length - 1}
+            positionLabel={previewFiles.length ? `${fileIndex + 1} / ${previewFiles.length}` : undefined}
+          />
         </div>
       ) : (
         <div className="exam-pack-body">
@@ -105,12 +152,15 @@ export default function PackBrowser({ open, onClose }: { open: boolean; onClose:
           {pack?.hasPack && (
             <>
               <p className="small muted" style={{ marginBottom: 10 }}>
-                Open a file here — the exam stays on the left. Nothing downloads.
+                Open a file here — the exam stays on the left. Use ← Prev / Next → (or arrow keys) to move between files.
               </p>
               <Tree
                 nodes={pack.tree}
                 depth={0}
-                onOpen={(n) => setDoc({ url: `/api/exam/pack/file/${n.key}`, name: n.name, mime: n.mime || null })}
+                onOpen={(n) => {
+                  const idx = previewFiles.findIndex((f) => f.key === n.key);
+                  openAt(idx >= 0 ? idx : 0);
+                }}
               />
             </>
           )}
