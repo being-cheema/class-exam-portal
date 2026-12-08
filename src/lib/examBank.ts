@@ -72,7 +72,7 @@ export async function installExamBank(
   const homeId = courseIds[0];
   if (!homeId) throw new Error("Exam bank has no courses.");
 
-  const count = Math.max(1, Math.min(1000, Math.floor(Number(data.exam.count) || Math.min(50, questions.length))));
+  const count = Math.max(1, Math.min(1000, Math.floor(Number(data.exam.count) || Math.min(75, questions.length))));
   const duration = Math.max(1, Math.min(600, Math.floor(Number(data.exam.duration_min) || 90)));
   const maxViolations = Math.max(0, Math.min(10, Math.floor(Number(data.exam.max_violations) || 0)));
   const instructions =

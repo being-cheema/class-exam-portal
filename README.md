@@ -32,7 +32,7 @@ live, like a hawk. A hawk with a gradebook.
   admin with the packs passphrase — it creates the test, enrols both sections, loads each student's case
   **and their graded portal MCQs**.
 - **Sealed exam banks.** Avisha's CS1737 list is `roster/avisha.enc` with the 200-question bank inside.
-  Unlock once — students, shared test, and question pool are ready (still closed until she opens it).
+  Unlock once — students, shared test (75 of 200), and question pool are ready (still closed until she opens it).
 - **Roll number sign-in.** That's it. No passwords for students to forget five minutes before the exam.
 - **Many courses, many tests, shared tests.** One test can be given to Section A and Section B at once, with
   one results table and a course column so you can tell the sections apart.
